@@ -44,7 +44,7 @@
       <div class="role-selector">
         <button class="role-btn active" data-role="student" onclick="selectRole('student')">
           <i data-lucide="graduation-cap"></i>
-          <span data-i18n="login.student">�tudiant</span>
+          <span data-i18n="login.student">�Ã‰tudiant</span>
         </button>
         <button class="role-btn" data-role="teacher" onclick="selectRole('teacher')">
           <i data-lucide="chalkboard-teacher"></i>
@@ -145,7 +145,7 @@
       // Update placeholder based on role
       const loginInput = document.getElementById('login-id')
       if (role === 'student') {
-        loginInput.placeholder = 'WI-2025-0042 (Code �tudiant)'
+        loginInput.placeholder = 'WI-2025-0042 (Code �Ã‰tudiant)'
       } else if (role === 'teacher') {
         loginInput.placeholder = 'prof@wi.ht (Email professeur)'
       } else {
@@ -232,7 +232,7 @@
     const translations = {
       fr: {
         'login.subtitle': 'Votre espace personnel',
-        'login.student': '�tudiant',
+        'login.student': '�Ã‰tudiant',
         'login.teacher': 'Professeur',
         'login.admin': 'Admin',
         'login.code': 'Code d\'acc�s ou Email',
