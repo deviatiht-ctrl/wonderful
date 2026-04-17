@@ -15,14 +15,14 @@
   <link rel="stylesheet" href="../assets/css/pages/programs.css">
   <link rel="stylesheet" href="../assets/css/animations.css">
   <style>
-    .formations-grid {
+    .programs-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 2rem;
       margin-top: 3rem;
     }
 
-    .formation-card {
+    .program-card {
       background: white;
       border-radius: 16px;
       padding: 2rem;
@@ -33,13 +33,13 @@
       overflow: hidden;
     }
 
-    .formation-card:hover {
+    .program-card:hover {
       transform: translateY(-8px);
       box-shadow: 0 12px 40px rgba(128, 0, 32, 0.15);
       border-color: rgba(128, 0, 32, 0.3);
     }
 
-    .formation-card::before {
+    .program-card::before {
       content: '';
       position: absolute;
       top: 0;
@@ -50,7 +50,7 @@
       border-radius: 0 16px 0 100%;
     }
 
-    .formation-icon {
+    .program-icon {
       width: 64px;
       height: 64px;
       background: linear-gradient(135deg, #800020, #A82040);
@@ -62,20 +62,20 @@
       box-shadow: 0 4px 12px rgba(128, 0, 32, 0.3);
     }
 
-    .formation-icon i {
+    .program-icon i {
       width: 32px;
       height: 32px;
       color: white;
     }
 
-    .formation-card h3 {
+    .program-card h3 {
       font-family: 'Playfair Display', serif;
       font-size: 1.35rem;
       color: #0A0A0A;
       margin-bottom: 0.75rem;
     }
 
-    .formation-card p {
+    .program-card p {
       color: #6B6B6B;
       font-size: 0.95rem;
       line-height: 1.6;
@@ -136,6 +136,37 @@
       transform: translateY(-2px);
       box-shadow: 0 8px 20px rgba(128, 0, 32, 0.3);
     }
+
+    .formation-duration {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #800020;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin: 1rem 0;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #E8E4DD;
+    }
+
+    .formation-price {
+      background: linear-gradient(135deg, #FAFAF8, #F5F0EB);
+      border: 1px solid #E8E4DD;
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .price-amount {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #800020;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .price-period {
+      font-size: 0.875rem;
+      color: #6B6B6B;
+    }
   </style>
 </head>
 <body>
@@ -183,10 +214,10 @@
         </p>
       </div>
 
-      <div class="formations-grid">
+      <div class="programs-grid">
         <!-- Formation 1: Hôtellerie & Tourisme -->
-        <div class="formation-card scroll-reveal">
-          <div class="formation-icon">
+        <div class="program-card scroll-reveal">
+          <div class="program-icon">
             <i data-lucide="building-2"></i>
           </div>
           <h3>Hôtellerie & Tourisme</h3>
@@ -203,8 +234,8 @@
         </div>
 
         <!-- Formation 2: Informatique & Bureautique -->
-        <div class="formation-card scroll-reveal">
-          <div class="formation-icon">
+        <div class="program-card scroll-reveal">
+          <div class="program-icon">
             <i data-lucide="laptop"></i>
           </div>
           <h3>Informatique & Bureautique</h3>
@@ -221,8 +252,8 @@
         </div>
 
         <!-- Formation 3: Langues Étrangères -->
-        <div class="formation-card scroll-reveal">
-          <div class="formation-icon">
+        <div class="program-card scroll-reveal">
+          <div class="program-icon">
             <i data-lucide="languages"></i>
           </div>
           <h3>Langues Étrangères</h3>
@@ -239,8 +270,8 @@
         </div>
 
         <!-- Formation 4: Cosmétologie Moderne -->
-        <div class="formation-card scroll-reveal">
-          <div class="formation-icon">
+        <div class="program-card scroll-reveal">
+          <div class="program-icon">
             <i data-lucide="sparkles"></i>
           </div>
           <h3>Cosmétologie Moderne</h3>
@@ -257,8 +288,8 @@
         </div>
 
         <!-- Formation 5: Cuisine & Pâtisserie -->
-        <div class="formation-card scroll-reveal">
-          <div class="formation-icon">
+        <div class="program-card scroll-reveal">
+          <div class="program-icon">
             <i data-lucide="chef-hat"></i>
           </div>
           <h3>Cuisine & Pâtisserie</h3>
@@ -275,8 +306,8 @@
         </div>
 
         <!-- Formation 6: Gestion & Administration -->
-        <div class="formation-card scroll-reveal">
-          <div class="formation-icon">
+        <div class="program-card scroll-reveal">
+          <div class="program-icon">
             <i data-lucide="clipboard-list"></i>
           </div>
           <h3>Gestion & Administration</h3>
@@ -293,8 +324,8 @@
         </div>
 
         <!-- Formation 7: Auto-École / Poids-Lourds -->
-        <div class="formation-card scroll-reveal">
-          <div class="formation-icon">
+        <div class="program-card scroll-reveal">
+          <div class="program-icon">
             <i data-lucide="car"></i>
           </div>
           <h3>Auto-École / Poids-Lourds</h3>
@@ -311,8 +342,8 @@
         </div>
 
         <!-- Formation 8: Entrepreneuriat -->
-        <div class="formation-card scroll-reveal">
-          <div class="formation-icon">
+        <div class="program-card scroll-reveal">
+          <div class="program-icon">
             <i data-lucide="trending-up"></i>
           </div>
           <h3>Entrepreneuriat</h3>
@@ -329,8 +360,8 @@
         </div>
 
         <!-- Formation 9: Logistique & Transport -->
-        <div class="formation-card scroll-reveal">
-          <div class="formation-icon">
+        <div class="program-card scroll-reveal">
+          <div class="program-icon">
             <i data-lucide="package"></i>
           </div>
           <h3>Logistique & Transport</h3>
@@ -347,8 +378,8 @@
         </div>
 
         <!-- Formation 10: Électricité & Plomberie -->
-        <div class="formation-card scroll-reveal">
-          <div class="formation-icon">
+        <div class="program-card scroll-reveal">
+          <div class="program-icon">
             <i data-lucide="zap"></i>
           </div>
           <h3>Électricité & Plomberie</h3>
@@ -365,8 +396,8 @@
         </div>
 
         <!-- Formation 11: Secrétariat de Direction -->
-        <div class="formation-card scroll-reveal">
-          <div class="formation-icon">
+        <div class="program-card scroll-reveal">
+          <div class="program-icon">
             <i data-lucide="users"></i>
           </div>
           <h3>Secrétariat de Direction</h3>
@@ -383,8 +414,8 @@
         </div>
 
         <!-- Formation 12: Couture & Mode -->
-        <div class="formation-card scroll-reveal">
-          <div class="formation-icon">
+        <div class="program-card scroll-reveal">
+          <div class="program-icon">
             <i data-lucide="scissors"></i>
           </div>
           <h3>Couture & Mode</h3>
@@ -401,8 +432,8 @@
         </div>
 
         <!-- Formation 13: Design Graphique -->
-        <div class="formation-card scroll-reveal">
-          <div class="formation-icon">
+        <div class="program-card scroll-reveal">
+          <div class="program-icon">
             <i data-lucide="palette"></i>
           </div>
           <h3>Design Graphique</h3>
@@ -419,8 +450,8 @@
         </div>
 
         <!-- Formation 14: Santé & Aide-Soignant -->
-        <div class="formation-card scroll-reveal">
-          <div class="formation-icon">
+        <div class="program-card scroll-reveal">
+          <div class="program-icon">
             <i data-lucide="heart-pulse"></i>
           </div>
           <h3>Santé & Aide-Soignant</h3>
