@@ -1,0 +1,310 @@
+/* Navbar - Greater Works Academy v2.0 */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4.25rem;
+  z-index: 100;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+}
+
+.navbar.scrolled {
+  background-color: rgba(255,255,255,0.85);
+}
+
+.navbar-container {
+  height: 100%;
+  width: min(1200px, 100% - 3rem);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: #0A0A0A;
+}
+
+.navbar-brand img {
+  width: 2.25rem;
+  height: 2.25rem;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid #E8E4DD;
+}
+
+.navbar-menu-container {
+  display: flex;
+  align-items: center;
+  background: rgba(128,0,32,0.06);
+  border-radius: 50px;
+  padding: 0.375rem 1.5rem;
+  border: 1px solid rgba(128,0,32,0.1);
+  height: fit-content;
+  gap: 1rem;
+  max-width: 40rem;
+}
+
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  list-style: none;
+}
+
+.navbar-menu a {
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: #2C2C2C;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.navbar-menu a:hover {
+  background: rgba(128, 0, 32,0.08);
+  color: #800020;
+}
+
+.navbar-dropdown {
+  position: relative;
+}
+
+.navbar-dropdown-trigger {
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  background: transparent;
+  color: #2C2C2C;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.navbar-dropdown:hover .navbar-dropdown-trigger {
+  background: rgba(128, 0, 32,0.08);
+  color: #800020;
+}
+
+.navbar-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(0.5rem);
+  min-width: 14rem;
+  background: #FFFFFF;
+  border: 1px solid #E8E4DD;
+  border-radius: 1rem;
+  box-shadow: 0 1rem 2.5rem rgba(0,0,0,0.15);
+  padding: 0.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+  z-index: 10;
+}
+
+.navbar-dropdown:hover .navbar-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.navbar-dropdown-menu a {
+  display: block;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  color: #2C2C2C;
+}
+
+.navbar-dropdown-menu a span {
+  display: block;
+  font-size: 0.75rem;
+  color: #6B6B6B;
+  font-weight: 400;
+  margin-top: 0.25rem;
+}
+
+.navbar-dropdown-menu a:hover {
+  background: #FDF3DC;
+  color: #C9922A;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lang-switcher {
+  display: flex;
+  background: white;
+  border: 1px solid #E8E4DD;
+  border-radius: 9999px;
+  padding: 0.375rem 0.75rem;
+  gap: 0.25rem;
+}
+
+.lang-btn {
+  padding: 0.25rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  background: transparent;
+  color: #6B6B6B;
+}
+
+.lang-btn.active,
+.lang-btn:hover {
+  color: #800020;
+  background: rgba(128, 0, 32,0.08);
+}
+
+/* Mobile Bottom Navbar - Telegram Style */
+@media (max-width: 768px) {
+  .navbar {
+    display: flex;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+  
+  .navbar-container {
+    justify-content: center;
+  }
+  
+  .navbar-menu-container {
+    display: none;
+  }
+  
+  .navbar-actions {
+    display: none;
+  }
+  
+  .navbar-brand {
+    font-size: 1rem;
+  }
+  
+  .navbar-brand img {
+    width: 2rem;
+    height: 2rem;
+  }
+  
+  .bottom-navbar {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    max-width: 400px;
+    height: auto;
+    min-height: 64px;
+    padding: 8px 12px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 24px;
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.12),
+      0 2px 8px rgba(0, 0, 0, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 4px;
+  }
+  
+  .bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #6B6B6B;
+    padding: 8px 12px;
+    border-radius: 16px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    flex: 1;
+    max-width: 80px;
+    position: relative;
+  }
+  
+  .bottom-nav-item i {
+    width: 24px;
+    height: 24px;
+    transition: all 0.25s ease;
+  }
+  
+  .bottom-nav-item span {
+    font-size: 10px;
+    line-height: 1;
+    opacity: 0.9;
+  }
+  
+  .bottom-nav-item:hover {
+    background: rgba(128, 0, 32, 0.08);
+    color: #800020;
+  }
+  
+  .bottom-nav-item:active {
+    transform: scale(0.95);
+  }
+  
+  .bottom-nav-item.active {
+    color: #800020;
+    background: rgba(128, 0, 32, 0.1);
+  }
+  
+  .bottom-nav-item.active i {
+    transform: scale(1.1);
+  }
+  
+  .bottom-nav-item.active::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    background: #C9922A;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(201, 146, 42, 0.6);
+  }
+  
+  body { 
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Desktop only */
+@media (min-width: 769px) {
+  .bottom-navbar { display: none !important; }
+}

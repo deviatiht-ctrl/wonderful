@@ -1,0 +1,167 @@
+/* Animations - Greater Works Academy v2.0 */
+
+:root {
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.4s ease;
+}
+
+/* Page Load Animation */
+.page-load {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+
+.page-load.animate {
+  animation: fadeInUp 0.6s var(--transition-normal) both;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Staggered Section Reveal */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(2rem);
+}
+
+.section-reveal.animate {
+  animation: sectionReveal 0.8s var(--transition-slow) both;
+}
+
+@keyframes sectionReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll Reveal */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition: all 0.6s var(--transition-slow);
+}
+
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card Hover */
+.card-hover {
+  transition: all var(--transition-normal);
+}
+
+.card-hover:hover {
+  transform: translateY(-0.25rem);
+}
+
+/* Button Interactions */
+.btn-hover {
+  transition: all var(--transition-normal);
+}
+
+.btn-hover:hover {
+  transform: translateY(-0.125rem);
+}
+
+.btn-active:active {
+  transform: scale(0.97) !important;
+}
+
+/* Stats Counter Animation */
+.stats-counter {
+  transition: stroke-dashoffset 2s var(--transition-slow) ease-out;
+}
+
+.stats-number {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: #C9922A;
+}
+
+/* Carousel Animation */
+.carousel-slide {
+  transition: transform 0.5s var(--transition-slow);
+}
+
+/* Hero Title Slide */
+.hero-title {
+  opacity: 0;
+  transform: translateX(-2rem);
+}
+
+.hero-title.animate {
+  opacity: 1;
+  transform: translateX(0);
+  animation: heroTitleSlide 1s var(--transition-normal) both;
+}
+
+@keyframes heroTitleSlide {
+  0% { transform: translateX(-2rem); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+/* Navbar Scroll Effect */
+.navbar-scroll {
+  transition: background-color 0.3s var(--transition-normal);
+}
+
+/* Toast Animation */
+.toast-slide {
+  transform: translateX(100%);
+  opacity: 0;
+  transition: all var(--transition-normal);
+}
+
+.toast-slide.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Modal Animation */
+.modal-scale {
+  transform: scale(0.9) translateY(1rem);
+  opacity: 0;
+  transition: all var(--transition-normal);
+}
+
+.modal-scale.show {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+/* Loading Spinner */
+.spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid #E8E4DD;
+  border-top-color: #800020;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Pulse Animation */
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Count-up Animation (JS triggered) */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(0.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}

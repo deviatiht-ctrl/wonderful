@@ -1,0 +1,507 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programmes | WONDERFUL INSTITUT</title>
+  <link rel="icon" href="../assets/logo.jpg">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/navbar.css">
+  <link rel="stylesheet" href="../assets/css/pages/programs.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+  <style>
+    .formations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .formation-card {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(128, 0, 32, 0.08);
+      border: 1px solid rgba(128, 0, 32, 0.1);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .formation-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(128, 0, 32, 0.15);
+      border-color: rgba(128, 0, 32, 0.3);
+    }
+
+    .formation-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, rgba(128, 0, 32, 0.1), transparent);
+      border-radius: 0 16px 0 100%;
+    }
+
+    .formation-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, #800020, #A82040);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 12px rgba(128, 0, 32, 0.3);
+    }
+
+    .formation-icon i {
+      width: 32px;
+      height: 32px;
+      color: white;
+    }
+
+    .formation-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: #0A0A0A;
+      margin-bottom: 0.75rem;
+    }
+
+    .formation-card p {
+      color: #6B6B6B;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .formation-duration {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #800020;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #E8E4DD;
+    }
+
+    .formation-price {
+      background: linear-gradient(135deg, #FAFAF8, #F5F0EB);
+      border: 1px solid #E8E4DD;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+
+    .price-amount {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #800020;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .price-period {
+      font-size: 0.875rem;
+      color: #6B6B6B;
+    }
+
+    .btn-inscrire {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      margin-top: 1rem;
+      padding: 0.875rem;
+      background: #800020;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-inscrire:hover {
+      background: #A82040;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(128, 0, 32, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-container">
+      <a href="/" class="navbar-brand">
+        <img src="../assets/logo.jpg" alt="WI Logo" width="36" height="36">
+        <span>WONDERFUL INSTITUT</span>
+      </a>
+      <div class="navbar-menu-container">
+        <ul class="navbar-menu">
+          <li><a href="/">Accueil</a></li>
+          <li><a href="about.html">ÀÃ€ propos</a></li>
+          <li><a href="programs.html" class="active">Programmes</a></li>
+          <li><a href="news.html">Actualités</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="navbar-actions">
+        <a href="login.html" class="btn btn-primary">Connexion</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="programs-hero">
+    <div class="programs-hero-content">
+      <h1>Nos Programmes de Formation</h1>
+      <p>14 filières professionnelles pour une insertion rapide dans le monde du travail. Sessions en semaine ou en weekend avec horaires flexibles.</p>
+    </div>
+  </section>
+
+  <!-- FORMATIONS SECTION -->
+  <section class="section" style="background: linear-gradient(135deg, #FAFAF8 0%, #F5F0EB 100%);">
+    <div class="container">
+      <div class="text-center mb-12">
+        <span class="badge" style="background: rgba(128, 0, 32, 0.1); color: #800020; padding: 0.5rem 1rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem;">
+          <i data-lucide="award" style="width: 16px; height: 16px;"></i>
+          Diplôme Certifié en 6 à 24 Mois
+        </span>
+        <h2 class="section-title text-center scroll-reveal mt-4" style="color: #800020;">Nos Formations Professionnelles</h2>
+        <p class="text-center scroll-reveal" style="color: #6B6B6B; max-width: 700px; margin: 1rem auto;">
+          Des programmes pratiques et intensifs conçus pour répondre aux besoins du marché de l'emploi haïtien et international.
+        </p>
+      </div>
+
+      <div class="formations-grid">
+        <!-- Formation 1: Hôtellerie & Tourisme -->
+        <div class="formation-card scroll-reveal">
+          <div class="formation-icon">
+            <i data-lucide="building-2"></i>
+          </div>
+          <h3>Hôtellerie & Tourisme</h3>
+          <p>Accueil, service en salle, housekeeping, réception et gestion hôtelière complète.</p>
+          <div class="formation-duration">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>Durée: 12 mois</span>
+          </div>
+          <div class="formation-price">
+            <div class="price-amount">75,000 HTG</div>
+            <div class="price-period">/session + inscription 15,000 HTG</div>
+          </div>
+          <button class="btn-inscrire">S'inscrire maintenant</button>
+        </div>
+
+        <!-- Formation 2: Informatique & Bureautique -->
+        <div class="formation-card scroll-reveal">
+          <div class="formation-icon">
+            <i data-lucide="laptop"></i>
+          </div>
+          <h3>Informatique & Bureautique</h3>
+          <p>Word, Excel, PowerPoint, Internet, maintenance PC et réseaux informatiques.</p>
+          <div class="formation-duration">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>Durée: 6 mois</span>
+          </div>
+          <div class="formation-price">
+            <div class="price-amount">45,000 HTG</div>
+            <div class="price-period">/session + inscription 10,000 HTG</div>
+          </div>
+          <button class="btn-inscrire">S'inscrire maintenant</button>
+        </div>
+
+        <!-- Formation 3: Langues Étrangères -->
+        <div class="formation-card scroll-reveal">
+          <div class="formation-icon">
+            <i data-lucide="languages"></i>
+          </div>
+          <h3>Langues Étrangères</h3>
+          <p>Anglais, Français, Espagnol et Créole pour étrangers. Cours intensifs et conversation.</p>
+          <div class="formation-duration">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>Durée: 9 mois</span>
+          </div>
+          <div class="formation-price">
+            <div class="price-amount">55,000 HTG</div>
+            <div class="price-period">/session + inscription 12,000 HTG</div>
+          </div>
+          <button class="btn-inscrire">S'inscrire maintenant</button>
+        </div>
+
+        <!-- Formation 4: Cosmétologie Moderne -->
+        <div class="formation-card scroll-reveal">
+          <div class="formation-icon">
+            <i data-lucide="sparkles"></i>
+          </div>
+          <h3>Cosmétologie Moderne</h3>
+          <p>Soins esthétiques, coiffure avancée, maquillage professionnel et esthétique corporelle.</p>
+          <div class="formation-duration">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>Durée: 12 mois</span>
+          </div>
+          <div class="formation-price">
+            <div class="price-amount">85,000 HTG</div>
+            <div class="price-period">/session + inscription 18,000 HTG</div>
+          </div>
+          <button class="btn-inscrire">S'inscrire maintenant</button>
+        </div>
+
+        <!-- Formation 5: Cuisine & Pâtisserie -->
+        <div class="formation-card scroll-reveal">
+          <div class="formation-icon">
+            <i data-lucide="chef-hat"></i>
+          </div>
+          <h3>Cuisine & Pâtisserie</h3>
+          <p>Arts culinaires, pâtisserie fine, cuisine internationale, créole et gastronomie moderne.</p>
+          <div class="formation-duration">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>Durée: 9 mois</span>
+          </div>
+          <div class="formation-price">
+            <div class="price-amount">70,000 HTG</div>
+            <div class="price-period">/session + inscription 15,000 HTG</div>
+          </div>
+          <button class="btn-inscrire">S'inscrire maintenant</button>
+        </div>
+
+        <!-- Formation 6: Gestion & Administration -->
+        <div class="formation-card scroll-reveal">
+          <div class="formation-icon">
+            <i data-lucide="clipboard-list"></i>
+          </div>
+          <h3>Gestion & Administration</h3>
+          <p>Management, comptabilité, ressources humaines, marketing et communication.</p>
+          <div class="formation-duration">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>Durée: 12 mois</span>
+          </div>
+          <div class="formation-price">
+            <div class="price-amount">65,000 HTG</div>
+            <div class="price-period">/session + inscription 14,000 HTG</div>
+          </div>
+          <button class="btn-inscrire">S'inscrire maintenant</button>
+        </div>
+
+        <!-- Formation 7: Auto-École / Poids-Lourds -->
+        <div class="formation-card scroll-reveal">
+          <div class="formation-icon">
+            <i data-lucide="car"></i>
+          </div>
+          <h3>Auto-École / Poids-Lourds</h3>
+          <p>Permis A, B, C, D, E. Formation théorique complète et pratique intensive.</p>
+          <div class="formation-duration">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>Durée: 3-6 mois</span>
+          </div>
+          <div class="formation-price">
+            <div class="price-amount">35,000 HTG</div>
+            <div class="price-period">/catégorie + inscription 8,000 HTG</div>
+          </div>
+          <button class="btn-inscrire">S'inscrire maintenant</button>
+        </div>
+
+        <!-- Formation 8: Entrepreneuriat -->
+        <div class="formation-card scroll-reveal">
+          <div class="formation-icon">
+            <i data-lucide="trending-up"></i>
+          </div>
+          <h3>Entrepreneuriat</h3>
+          <p>Création d'entreprise, business plan, marketing digital, finance et gestion de projet.</p>
+          <div class="formation-duration">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>Durée: 6 mois</span>
+          </div>
+          <div class="formation-price">
+            <div class="price-amount">50,000 HTG</div>
+            <div class="price-period">/session + inscription 12,000 HTG</div>
+          </div>
+          <button class="btn-inscrire">S'inscrire maintenant</button>
+        </div>
+
+        <!-- Formation 9: Logistique & Transport -->
+        <div class="formation-card scroll-reveal">
+          <div class="formation-icon">
+            <i data-lucide="package"></i>
+          </div>
+          <h3>Logistique & Transport</h3>
+          <p>Supply chain, gestion d'entrepôt, transport international et distribution.</p>
+          <div class="formation-duration">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>Durée: 9 mois</span>
+          </div>
+          <div class="formation-price">
+            <div class="price-amount">60,000 HTG</div>
+            <div class="price-period">/session + inscription 13,000 HTG</div>
+          </div>
+          <button class="btn-inscrire">S'inscrire maintenant</button>
+        </div>
+
+        <!-- Formation 10: Électricité & Plomberie -->
+        <div class="formation-card scroll-reveal">
+          <div class="formation-icon">
+            <i data-lucide="zap"></i>
+          </div>
+          <h3>Électricité & Plomberie</h3>
+          <p>Installation électrique, sanitaire, maintenance, réparation et sécurité.</p>
+          <div class="formation-duration">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>Durée: 9 mois</span>
+          </div>
+          <div class="formation-price">
+            <div class="price-amount">55,000 HTG</div>
+            <div class="price-period">/session + inscription 12,000 HTG</div>
+          </div>
+          <button class="btn-inscrire">S'inscrire maintenant</button>
+        </div>
+
+        <!-- Formation 11: Secrétariat de Direction -->
+        <div class="formation-card scroll-reveal">
+          <div class="formation-icon">
+            <i data-lucide="users"></i>
+          </div>
+          <h3>Secrétariat de Direction</h3>
+          <p>Assistanat de direction, gestion de l'agenda, accueil VIP et correspondance.</p>
+          <div class="formation-duration">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>Durée: 12 mois</span>
+          </div>
+          <div class="formation-price">
+            <div class="price-amount">70,000 HTG</div>
+            <div class="price-period">/session + inscription 15,000 HTG</div>
+          </div>
+          <button class="btn-inscrire">S'inscrire maintenant</button>
+        </div>
+
+        <!-- Formation 12: Couture & Mode -->
+        <div class="formation-card scroll-reveal">
+          <div class="formation-icon">
+            <i data-lucide="scissors"></i>
+          </div>
+          <h3>Couture & Mode</h3>
+          <p>Création de vêtements, patronage, couture sur mesure et design textile.</p>
+          <div class="formation-duration">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>Durée: 12 mois</span>
+          </div>
+          <div class="formation-price">
+            <div class="price-amount">65,000 HTG</div>
+            <div class="price-period">/session + inscription 14,000 HTG</div>
+          </div>
+          <button class="btn-inscrire">S'inscrire maintenant</button>
+        </div>
+
+        <!-- Formation 13: Design Graphique -->
+        <div class="formation-card scroll-reveal">
+          <div class="formation-icon">
+            <i data-lucide="palette"></i>
+          </div>
+          <h3>Design Graphique</h3>
+          <p>Photoshop, Illustrator, InDesign, branding, design web et motion design.</p>
+          <div class="formation-duration">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>Durée: 9 mois</span>
+          </div>
+          <div class="formation-price">
+            <div class="price-amount">75,000 HTG</div>
+            <div class="price-period">/session + inscription 16,000 HTG</div>
+          </div>
+          <button class="btn-inscrire">S'inscrire maintenant</button>
+        </div>
+
+        <!-- Formation 14: Santé & Aide-Soignant -->
+        <div class="formation-card scroll-reveal">
+          <div class="formation-icon">
+            <i data-lucide="heart-pulse"></i>
+          </div>
+          <h3>Santé & Aide-Soignant</h3>
+          <p>Soins infirmiers, premiers secours, hygiène hospitalière et assistance médicale.</p>
+          <div class="formation-duration">
+            <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+            <span>Durée: 18 mois</span>
+          </div>
+          <div class="formation-price">
+            <div class="price-amount">95,000 HTG</div>
+            <div class="price-period">/session + inscription 20,000 HTG</div>
+          </div>
+          <button class="btn-inscrire">S'inscrire maintenant</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="programs-cta">
+    <div class="container text-center">
+      <div class="cta-content scroll-reveal">
+        <h2>Vous ne savez pas quelle formation choisir ?</h2>
+        <p>Nos conseillers sont là pour vous guider vers la formation qui correspond à vos objectifs professionnels et à votre budget.</p>
+        <div class="cta-buttons">
+          <a href="contact.html" class="btn btn-primary">
+            <i data-lucide="phone" style="width: 18px; height: 18px;"></i>
+            Parler à un conseiller
+          </a>
+          <a href="about.html" class="btn btn-outline-dark">
+            En savoir plus sur nous
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="../assets/logo.jpg" alt="WI Logo" width="48" height="48" style="border-radius: 50%; margin-bottom: 1rem;">
+          <h3 style="font-family: 'Playfair Display', serif; color: white; margin-bottom: 0.5rem;">WONDERFUL INSTITUT</h3>
+          <p style="color: rgba(255,255,255,0.8); font-size: 0.875rem;">Excellence académique et innovation pédagogique depuis plus de 15 ans.</p>
+        </div>
+        <div>
+          <h4 style="color: white; margin-bottom: 1rem;">Navigation</h4>
+          <ul style="list-style: none; padding: 0; color: rgba(255,255,255,0.7); font-size: 0.875rem; line-height: 2;">
+            <li><a href="/" style="color: rgba(255,255,255,0.7);">Accueil</a></li>
+            <li><a href="about.html" style="color: rgba(255,255,255,0.7);">ÀÃ€ propos</a></li>
+            <li><a href="programs.html" style="color: rgba(255,255,255,0.7);">Programmes</a></li>
+            <li><a href="contact.html" style="color: rgba(255,255,255,0.7);">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="color: white; margin-bottom: 1rem;">Formations</h4>
+          <ul style="list-style: none; padding: 0; color: rgba(255,255,255,0.7); font-size: 0.875rem; line-height: 2;">
+            <li>Hôtellerie & Tourisme</li>
+            <li>Informatique</li>
+            <li>Cosmétologie</li>
+            <li>Cuisine</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="color: white; margin-bottom: 1rem;">Contact</h4>
+          <ul style="list-style: none; padding: 0; color: rgba(255,255,255,0.7); font-size: 0.875rem; line-height: 2;">
+            <li><i data-lucide="map-pin" style="width: 14px; height: 14px;"></i> Port-au-Prince, Haïti</li>
+            <li><i data-lucide="phone" style="width: 14px; height: 14px;"></i> +509 1234 5678</li>
+            <li><i data-lucide="mail" style="width: 14px; height: 14px;"></i> info@wi.ht</li>
+          </ul>
+        </div>
+      </div>
+      <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; text-align: center; color: rgba(255,255,255,0.6); font-size: 0.875rem;">
+        <p>&copy; 2024 WONDERFUL INSTITUT. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

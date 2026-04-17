@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des Enseignants | WONDERFUL INSTITUT</title>
+  <link rel="icon" href="../assets/logo.jpg">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <style>
+    .admin-layout { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+    .admin-sidebar { background: linear-gradient(180deg, #800020 0%, #600018 100%); color: white; padding: 2rem 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    .admin-sidebar-brand { padding: 0 1.5rem 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .admin-sidebar-brand img { width: 60px; height: 60px; border-radius: 50%; border: 3px solid #C9922A; margin-bottom: 1rem; }
+    .admin-sidebar-brand h2 { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 0.25rem; }
+    .admin-sidebar-brand .badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(201, 146, 42, 0.2); color: #F0C46B; padding: 0.5rem 1rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; margin-top: 0.5rem; }
+    .admin-sidebar nav { padding: 1.5rem 0; }
+    .admin-sidebar nav a { display: flex; align-items: center; gap: 0.75rem; padding: 0.875rem 1.5rem; color: rgba(255,255,255,0.7); text-decoration: none; transition: all 0.2s; border-left: 3px solid transparent; }
+    .admin-sidebar nav a:hover { background: rgba(255,255,255,0.05); color: white; }
+    .admin-sidebar nav a.active { background: rgba(201, 146, 42, 0.15); color: #F0C46B; border-left-color: #C9922A; }
+    .admin-sidebar nav a i { width: 20px; height: 20px; }
+    .admin-main { background: #FAFAF8; padding: 2rem 3rem; min-height: 100vh; }
+    .admin-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; max-width: 100%; flex-wrap: wrap; gap: 1rem; }
+    .admin-header h1 { font-family: 'Playfair Display', serif; font-size: 2rem; color: #0A0A0A; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, #800020, #A82040); color: white; padding: 0.875rem 1.5rem; border-radius: 12px; border: none; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(128, 0, 32, 0.3); }
+    .content-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; max-width: 100%; }
+    .card { background: white; border-radius: 16px; border: 1px solid #E8E4DD; padding: 1.5rem; max-width: 100%; overflow: hidden; }
+    .card-header { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid #F0EEEA; }
+    .card-header h3 { font-size: 1.125rem; font-weight: 600; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label { display: block; margin-bottom: 0.5rem; font-size: 0.875rem; font-weight: 500; }
+    .form-group input, .form-group select { width: 100%; padding: 0.75rem 1rem; border: 1px solid #E8E4DD; border-radius: 8px; font-size: 0.875rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit { width: 100%; background: linear-gradient(135deg, #C9922A, #F0C46B); color: white; padding: 0.875rem; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .teacher-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+    .teacher-card { background: white; border-radius: 16px; border: 1px solid #E8E4DD; padding: 1.5rem; text-align: center; transition: all 0.2s; }
+    .teacher-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); transform: translateY(-2px); }
+    .teacher-avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #800020, #C9922A); color: white; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; margin: 0 auto 1rem; }
+    .teacher-name { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .teacher-subject { color: #C9922A; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem; }
+    .teacher-meta { color: #6B6B6B; font-size: 0.75rem; margin-bottom: 1rem; }
+    .teacher-stats { display: flex; justify-content: center; gap: 1rem; padding-top: 1rem; border-top: 1px solid #F0EEEA; }
+    .teacher-stat { text-align: center; }
+    .teacher-stat-value { font-size: 1.25rem; font-weight: 700; color: #800020; }
+    .teacher-stat-label { font-size: 0.75rem; color: #6B6B6B; }
+    @media (max-width: 1024px) { .content-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .admin-sidebar { display: none; } .admin-main { margin-left: 0; width: 100%; } }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-brand">
+        <img src="../assets/logo.jpg" alt="WI Logo">
+        <h2>WONDERFUL</h2>
+        <p style="color: rgba(255,255,255,0.6); font-size: 0.875rem;">INSTITUT</p>
+        <span class="badge"><i data-lucide="shield" style="width: 14px; height: 14px;"></i> Administrateur</span>
+      </div>
+      <nav>
+        <a href="dashboard.html"><i data-lucide="layout-dashboard"></i><span>Tableau de bord</span></a>
+        <a href="students.html"><i data-lucide="users"></i><span>�l�ves</span></a>
+        <a href="teachers.html" class="active"><i data-lucide="user"></i><span>Enseignants</span></a>
+        <a href="classes.html"><i data-lucide="layers"></i><span>Classes</span></a>
+        <a href="courses.html"><i data-lucide="book-open"></i><span>Cours</span></a>
+        <a href="assignments.html"><i data-lucide="clipboard-list"></i><span>Devoirs</span></a>
+        <a href="settings.html"><i data-lucide="settings"></i><span>Param�tres</span></a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-header">
+        <div>
+          <h1>Gestion des Enseignants</h1>
+          <p style="color: #6B6B6B;">Ajouter et g�rer les professeurs de l'�tablissement</p>
+        </div>
+        <button class="btn-primary"><i data-lucide="user-plus"></i> Nouveau professeur</button>
+      </div>
+
+      <div class="content-grid">
+        <div class="card">
+          <div class="card-header">
+            <h3>? Ajouter un enseignant</h3>
+          </div>
+          <form>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Pr�nom *</label>
+                <input type="text" placeholder="ex: Jean" required>
+              </div>
+              <div class="form-group">
+                <label>Nom *</label>
+                <input type="text" placeholder="ex: Baptiste" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" placeholder="ex: jean.baptiste@wi.ht" required>
+            </div>
+            <div class="form-group">
+              <label>Mati�res *</label>
+              <select required>
+                <option value="">S�lectionner</option>
+                <option>Math�matiques</option>
+                <option>Fran�ais</option>
+                <option>Physique-Chimie</option>
+                <option>Sciences Naturelles</option>
+                <option>Anglais</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Qualification</label>
+              <input type="text" placeholder="ex: Licence en Math�matiques">
+            </div>
+            <button type="submit" class="btn-submit">? Ajouter l'enseignant</button>
+          </form>
+        </div>
+
+        <div>
+          <div class="teacher-grid">
+            <div class="teacher-card">
+              <div class="teacher-avatar">JB</div>
+              <div class="teacher-name">Jean Baptiste</div>
+              <div class="teacher-subject">Mathématiques & Physique</div>
+              <div class="teacher-meta">✉️ jean.baptiste@wi.ht • Depuis 2020</div>
+              <div class="teacher-stats">
+                <div class="teacher-stat">
+                  <div class="teacher-stat-value">3</div>
+                  <div class="teacher-stat-label">Classes</div>
+                </div>
+                <div class="teacher-stat">
+                  <div class="teacher-stat-value">156</div>
+                  <div class="teacher-stat-label">Étudiants</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="teacher-card">
+              <div class="teacher-avatar">ML</div>
+              <div class="teacher-name">Marie Louis</div>
+              <div class="teacher-subject">Français & Philosophie</div>
+              <div class="teacher-meta">✉️ marie.louis@wi.ht • Depuis 2019</div>
+              <div class="teacher-stats">
+                <div class="teacher-stat">
+                  <div class="teacher-stat-value">4</div>
+                  <div class="teacher-stat-label">Classes</div>
+                </div>
+                <div class="teacher-stat">
+                  <div class="teacher-stat-value">120</div>
+                  <div class="teacher-stat-label">Étudiants</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="teacher-card">
+              <div class="teacher-avatar">PD</div>
+              <div class="teacher-name">Pierre Dubois</div>
+              <div class="teacher-subject">Sciences & Histoire</div>
+              <div class="teacher-meta">✉️ pierre.dubois@wi.ht • Depuis 2021</div>
+              <div class="teacher-stats">
+                <div class="teacher-stat">
+                  <div class="teacher-stat-value">2</div>
+                  <div class="teacher-stat-label">Classes</div>
+                </div>
+                <div class="teacher-stat">
+                  <div class="teacher-stat-value">65</div>
+                  <div class="teacher-stat-label">�l�ves</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>lucide.createIcons()</script>
+</body>
+</html>

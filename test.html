@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test - WONDERFUL INSTITUT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: #FAFAF8; }
+    
+    .test-hero {
+      background: linear-gradient(135deg, #800020 0%, #A82040 50%, #800020 100%);
+      color: white;
+      padding: 100px 20px 60px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+    }
+    
+    p {
+      font-size: 1.2rem;
+      line-height: 1.7;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 500;
+      margin-right: 10px;
+    }
+    
+    .btn-gold {
+      background: #C9922A;
+      color: white;
+    }
+    
+    .btn-outline {
+      border: 2px solid white;
+      color: white;
+    }
+    
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .stat-item {
+      text-align: center;
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #F0C46B;
+      display: block;
+    }
+    
+    .stat-label {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    
+    .test-section {
+      padding: 80px 20px;
+      background: white;
+    }
+    
+    .test-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: #800020;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .feature-card {
+      background: #FAFAF8;
+      border: 1px solid #E8E4DD;
+      border-radius: 16px;
+      padding: 30px;
+      text-align: center;
+    }
+    
+    .feature-card i {
+      color: #C9922A;
+      margin-bottom: 15px;
+    }
+    
+    .feature-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #800020;
+    }
+    
+    .feature-card p {
+      font-size: 0.95rem;
+      color: #6B6B6B;
+    }
+  </style>
+</head>
+<body>
+  <div class="test-hero">
+    <div class="container">
+      <h1>Façonner les Esprits, Bâtir l'Avenir</h1>
+      <p>L'excellence académique au cœur de Delmas depuis 2009 par Dr. Emmanuel Pierre-Louis. Plus de 850 étudiants du préscolaire à la Terminale.</p>
+      <div>
+        <a href="#" class="btn btn-gold">Nous rejoindre</a>
+        <a href="#" class="btn btn-outline">Découvrir l'école</a>
+      </div>
+      
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-number">850+</span>
+          <span class="stat-label">Étudiants</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">94%</span>
+          <span class="stat-label">Réussite Bac</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">48</span>
+          <span class="stat-label">Professeurs</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">15</span>
+          <span class="stat-label">Ans d'Excellence</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="test-section">
+    <div class="container">
+      <h2>Pourquoi Choisir WONDERFUL INSTITUT</h2>
+      <div class="features">
+        <div class="feature-card">
+          <i data-lucide="languages" width="48" height="48"></i>
+          <h3>Pédagogie Bilingue</h3>
+          <p>Français, Kreyòl Haïtien et Anglais pour une formation complète.</p>
+        </div>
+        <div class="feature-card">
+          <i data-lucide="cpu" width="48" height="48"></i>
+          <h3>Technologie Éducative</h3>
+          <p>Plateforme numérique moderne avec cours en ligne et devoirs interactifs.</p>
+        </div>
+        <div class="feature-card">
+          <i data-lucide="users" width="48" height="48"></i>
+          <h3>Corps Expert</h3>
+          <p>48 professeurs qualifiés et passionnés.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // Create Lucide icons
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons()
+      console.log('✅ Lucide icons loaded')
+    } else {
+      console.error('❌ Lucide not loaded')
+    }
+    
+    console.log('✅ Test page loaded successfully')
+  </script>
+</body>
+</html>

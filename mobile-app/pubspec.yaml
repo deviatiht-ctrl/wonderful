@@ -1,0 +1,20 @@
+﻿name: gwa_mobile
+version: 1.0.0+1
+description: Greater Works Academy mobile app
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  google_fonts: ^6.2.1
+  lucide_icons_flutter: ^1.2.6
+  supabase_flutter: ^2.6.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+

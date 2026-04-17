@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des Classes | WONDERFUL INSTITUT</title>
+  <link rel="icon" href="../assets/logo.jpg">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <style>
+    .admin-layout { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+    .admin-sidebar { background: linear-gradient(180deg, #800020 0%, #600018 100%); color: white; padding: 2rem 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    .admin-sidebar-brand { padding: 0 1.5rem 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .admin-sidebar-brand img { width: 60px; height: 60px; border-radius: 50%; border: 3px solid #C9922A; margin-bottom: 1rem; }
+    .admin-sidebar-brand h2 { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 0.25rem; }
+    .admin-sidebar-brand .badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(201, 146, 42, 0.2); color: #F0C46B; padding: 0.5rem 1rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; margin-top: 0.5rem; }
+    .admin-sidebar nav { padding: 1.5rem 0; }
+    .admin-sidebar nav a { display: flex; align-items: center; gap: 0.75rem; padding: 0.875rem 1.5rem; color: rgba(255,255,255,0.7); text-decoration: none; border-left: 3px solid transparent; }
+    .admin-sidebar nav a.active { background: rgba(201, 146, 42, 0.15); color: #F0C46B; border-left-color: #C9922A; }
+    .admin-sidebar nav a i { width: 20px; height: 20px; }
+    .admin-main { background: #FAFAF8; padding: 2rem 3rem; min-height: 100vh; }
+    .admin-header { margin-bottom: 2rem; }
+    .admin-header h1 { font-family: 'Playfair Display', serif; font-size: 2rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+    .stat-card { background: white; padding: 1.5rem; border-radius: 16px; border: 1px solid #E8E4DD; }
+    .stat-value { font-size: 2rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .stat-label { color: #6B6B6B; font-size: 0.875rem; }
+    .classes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+    .class-card { background: white; border-radius: 16px; border: 1px solid #E8E4DD; padding: 1.5rem; transition: all 0.2s; }
+    .class-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); transform: translateY(-2px); }
+    .class-level { font-size: 0.75rem; color: #C9922A; font-weight: 600; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .class-name { font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; }
+    .class-info { display: flex; flex-direction: column; gap: 0.5rem; }
+    .class-info-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: #6B6B6B; }
+    .class-info-item i { width: 16px; height: 16px; color: #800020; }
+    @media (max-width: 768px) { .admin-layout { grid-template-columns: 1fr; } .admin-sidebar { display: none; position: fixed; left: 0; top: 0; z-index: 100; width: 280px; } .admin-sidebar.mobile-open { display: block; } .admin-main { margin-left: 0; padding: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-brand">
+        <img src="../assets/logo.jpg" alt="WI Logo">
+        <h2>WONDERFUL</h2>
+        <p style="color: rgba(255,255,255,0.6); font-size: 0.875rem;">INSTITUT</p>
+        <span class="badge"><i data-lucide="shield" style="width: 14px; height: 14px;"></i> Administrateur</span>
+      </div>
+      <nav>
+        <a href="dashboard.html"><i data-lucide="layout-dashboard"></i><span>Tableau de bord</span></a>
+        <a href="students.html"><i data-lucide="users"></i><span>Étudiants</span></a>
+        <a href="teachers.html"><i data-lucide="user"></i><span>Enseignants</span></a>
+        <a href="classes.html" class="active"><i data-lucide="layers"></i><span>Classes</span></a>
+        <a href="courses.html"><i data-lucide="book-open"></i><span>Cours</span></a>
+        <a href="assignments.html"><i data-lucide="clipboard-list"></i><span>Devoirs</span></a>
+        <a href="settings.html"><i data-lucide="settings"></i><span>Paramètres</span></a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-header">
+        <h1>Gestion des Classes</h1>
+        <p style="color: #6B6B6B;">Organisation des classes pour l'année 2024-2025</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" style="color: #800020;">24</div>
+          <div class="stat-label">Total classes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color: #C9922A;">856</div>
+          <div class="stat-label">Étudiants répartis</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color: #10b981;">35</div>
+          <div class="stat-label">Moyenne par classe</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color: #8b5cf6;">5</div>
+          <div class="stat-label">Niveaux scolaires</div>
+        </div>
+      </div>
+
+      <div class="classes-grid">
+        <div class="class-card">
+          <div class="class-level">Fondamental 3</div>
+          <div class="class-name">6�me Ann�e A</div>
+          <div class="class-info">
+            <div class="class-info-item"><i data-lucide="users"></i><span>35 �l�ves</span></div>
+            <div class="class-info-item"><i data-lucide="user"></i><span>Prof principal: M. Baptiste</span></div>
+            <div class="class-info-item"><i data-lucide="book-open"></i><span>8 mati�res</span></div>
+          </div>
+        </div>
+
+        <div class="class-card">
+          <div class="class-level">Coll�ge</div>
+          <div class="class-name">9�me Ann�e A</div>
+          <div class="class-info">
+            <div class="class-info-item"><i data-lucide="users"></i><span>30 �l�ves</span></div>
+            <div class="class-info-item"><i data-lucide="user"></i><span>Prof principal: Mme Louis</span></div>
+            <div class="class-info-item"><i data-lucide="book-open"></i><span>10 mati�res</span></div>
+          </div>
+        </div>
+
+        <div class="class-card">
+          <div class="class-level">Secondaire</div>
+          <div class="class-name">Terminale D</div>
+          <div class="class-info">
+            <div class="class-info-item"><i data-lucide="users"></i><span>25 �l�ves</span></div>
+            <div class="class-info-item"><i data-lucide="user"></i><span>Prof principal: M. Dubois</span></div>
+            <div class="class-info-item"><i data-lucide="book-open"></i><span>12 mati�res</span></div>
+          </div>
+        </div>
+
+        <div class="class-card">
+          <div class="class-level">Fondamental 1</div>
+          <div class="class-name">1�re Ann�e A</div>
+          <div class="class-info">
+            <div class="class-info-item"><i data-lucide="users"></i><span>35 �l�ves</span></div>
+            <div class="class-info-item"><i data-lucide="user"></i><span>Prof principal: Mme Michel</span></div>
+            <div class="class-info-item"><i data-lucide="book-open"></i><span>6 mati�res</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>lucide.createIcons()</script>
+</body>
+</html>

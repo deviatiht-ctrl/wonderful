@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devoirs | WONDERFUL INSTITUT</title>
+  <link rel="icon" href="../assets/logo.jpg">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <style>
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    .admin-sidebar {
+      background: linear-gradient(180deg, #800020 0%, #600018 100%);
+      color: white;
+      padding: 2rem 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .admin-sidebar-brand {
+      padding: 0 1.5rem 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .admin-sidebar-brand img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid #C9922A;
+      margin-bottom: 1rem;
+    }
+
+    .admin-sidebar-brand h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .admin-sidebar-brand .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(201, 146, 42, 0.2);
+      color: #F0C46B;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    .admin-sidebar nav { padding: 1.5rem 0; }
+
+    .admin-sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1.5rem;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: all 0.2s;
+      border-left: 3px solid transparent;
+    }
+
+    .admin-sidebar nav a:hover {
+      background: rgba(255,255,255,0.05);
+      color: white;
+    }
+
+    .admin-sidebar nav a.active {
+      background: rgba(201, 146, 42, 0.15);
+      color: #F0C46B;
+      border-left-color: #C9922A;
+    }
+
+    .admin-sidebar nav a i { width: 20px; height: 20px; }
+
+    .admin-main {
+      background: #FAFAF8;
+      padding: 2rem 3rem;
+      min-height: 100vh;
+    }
+
+    .admin-header {
+      margin-bottom: 2rem;
+    }
+
+    .admin-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #0A0A0A;
+    }
+
+    .form-card {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid #E8E4DD;
+      padding: 2rem;
+      max-width: 800px;
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #6B6B6B;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #E8E4DD;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #800020;
+      box-shadow: 0 0 0 3px rgba(128, 0, 32, 0.1);
+    }
+
+    .content-section {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid #E8E4DD;
+      overflow: hidden;
+    }
+
+    .content-section table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .content-section th {
+      background: #F7F5F0;
+      padding: 1rem 1.5rem;
+      text-align: left;
+      font-weight: 600;
+      color: #800020;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .content-section td {
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid #E8E4DD;
+    }
+
+    .content-section tr:hover {
+      background: #FAFAF8;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.375rem 0.875rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    @media (max-width: 768px) {
+      .admin-layout {
+        grid-template-columns: 1fr;
+      }
+      .admin-sidebar { 
+        display: none;
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 100;
+        width: 280px;
+      }
+      .admin-sidebar.mobile-open {
+        display: block;
+      }
+      .admin-main { 
+        margin-left: 0;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-brand">
+        <img src="../assets/logo.jpg" alt="WI Logo">
+        <h2>WONDERFUL</h2>
+        <p style="color: rgba(255,255,255,0.6); font-size: 0.875rem;">INSTITUT</p>
+        <span class="badge"><i data-lucide="shield" style="width: 14px; height: 14px;"></i> Admin</span>
+      </div>
+      <nav>
+        <a href="dashboard.html"><i data-lucide="layout-dashboard"></i>Tableau de bord</a>
+        <a href="students.html"><i data-lucide="users"></i>Étudiants</a>
+        <a href="teachers.html"><i data-lucide="user"></i>Enseignants</a>
+        <a href="classes.html"><i data-lucide="layers"></i>Classes</a>
+        <a href="courses.html"><i data-lucide="book-open"></i>Cours</a>
+        <a href="assignments.html" class="active"><i data-lucide="clipboard-list"></i>Devoirs</a>
+        <a href="settings.html"><i data-lucide="settings"></i>Paramètres</a>
+        <a href="../pages/login.html" style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;"><i data-lucide="log-out"></i>Déconnexion</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <div class="admin-header">
+        <h1>Gestion des Devoirs</h1>
+        <p style="color: #6B6B6B;">Planifier les devoirs, dates limites et suivi des remises</p>
+      </div>
+
+      <div class="form-card">
+        <form>
+          <div class="form-group">
+            <label>Titre du devoir</label>
+            <input type="text" class="form-input" placeholder="Ex: Rédaction littéraire" />
+          </div>
+          <div class="form-group">
+            <label>Date d'échéance</label>
+            <input type="date" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>Classe</label>
+            <input type="text" class="form-input" placeholder="Ex: Secondaire 2" />
+          </div>
+          <button class="btn btn-primary" type="submit">Créer le devoir</button>
+        </form>
+      </div>
+
+      <div class="content-section">
+        <table>
+          <thead>
+            <tr>
+              <th>Devoir</th>
+              <th>Classe</th>
+              <th>Échéance</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rédaction littéraire</strong></td>
+              <td>Secondaire 2</td>
+              <td>20 Avril 2026</td>
+              <td><span class="status-badge">Actif</span></td>
+            </tr>
+            <tr>
+              <td><strong>Projet sciences</strong></td>
+              <td>Secondaire 3</td>
+              <td>25 Avril 2026</td>
+              <td><span class="status-badge">Actif</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

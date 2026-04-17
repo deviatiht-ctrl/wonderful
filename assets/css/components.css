@@ -1,0 +1,214 @@
+/* Components - Greater Works Academy v2.0 */
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn:hover::before { left: 100%; }
+
+.btn:active { transform: scale(0.97); }
+
+.btn-sm { padding: 0.5rem 1rem; font-size: 0.875rem; }
+
+.card-sm { padding: 1rem; }
+
+.btn-primary {
+  background-color: #800020;
+  color: white;
+  box-shadow: 0 0.25rem 1rem rgba(128, 0, 32, 0.25);
+}
+
+.btn-primary:hover {
+  background-color: #A82040;
+  transform: translateY(-0.125rem);
+  box-shadow: 0 0.5rem 1.5rem rgba(128, 0, 32, 0.35);
+}
+
+.btn-gold {
+  background-color: #C9922A;
+  color: white;
+  box-shadow: 0 0.25rem 1rem rgba(201, 146, 42, 0.3);
+}
+
+.btn-gold:hover {
+  background-color: #D4A54A;
+  transform: translateY(-0.125rem);
+  box-shadow: 0 0.5rem 1.5rem rgba(201, 146, 42, 0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #800020;
+  border: 2px solid #800020;
+}
+
+.btn-outline:hover {
+  background-color: #800020;
+  color: white;
+  transform: translateY(-0.125rem);
+}
+
+/* Cards */
+.card {
+  background-color: #FFFFFF;
+  border-radius: 1rem;
+  border: 1px solid #E8E4DD;
+  padding: 1.5rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 0.25rem 1rem rgba(0,0,0,0.05);
+}
+
+.card:hover {
+  transform: translateY(-0.25rem);
+  border-color: #F0C46B;
+  box-shadow: 0 0.75rem 2.5rem rgba(0,0,0,0.1);
+}
+
+.glass-card {
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(1rem);
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow: 0 0.5rem 2rem rgba(0,0,0,0.1);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid currentColor;
+}
+
+.badge-primary { color: #800020; background: rgba(128, 0, 32,0.1); }
+.badge-success { color: #166534; background: rgba(22,101,52,0.1); }
+.badge-danger { color: #991B1B; background: rgba(153,27,27,0.1); }
+.badge-warning { color: #92400E; background: rgba(146,64,14,0.1); }
+
+/* Forms */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-label {
+  font-weight: 500;
+  color: #2C2C2C;
+  font-size: 0.875rem;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  padding: 0.75rem 1rem;
+  border: 1px solid #E8E4DD;
+  border-radius: 0.5rem;
+  background: white;
+  color: #0A0A0A;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #800020;
+  box-shadow: 0 0 0 0.1875rem rgba(128, 0, 32,0.15);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(0.25rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+  z-index: 1000;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-container {
+  background: white;
+  border-radius: 1.25rem;
+  max-width: 32rem;
+  width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: scale(0.9) translateY(1rem);
+  transition: all 0.25s ease;
+  box-shadow: 0 1.25rem 4rem rgba(0,0,0,0.25);
+}
+
+.modal-overlay.show .modal-container {
+  transform: scale(1) translateY(0);
+}
+
+/* Toast */
+.toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 22rem;
+}
+
+.toast {
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  color: white;
+  font-weight: 500;
+  transform: translateX(100%);
+  opacity: 0;
+  transition: all 0.25s ease;
+}
+
+.toast.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.toast.success { background: #166534; }
+.toast.error { background: #991B1B; }
+.toast.warning { background: #92400E; }

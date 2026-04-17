@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des Étudiants | WONDERFUL INSTITUT</title>
+  <link rel="icon" href="../assets/logo.jpg">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <style>
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    .admin-sidebar {
+      background: linear-gradient(180deg, #800020 0%, #600018 100%);
+      color: white;
+      padding: 2rem 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .admin-sidebar-brand {
+      padding: 0 1.5rem 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .admin-sidebar-brand img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid #C9922A;
+      margin-bottom: 1rem;
+    }
+
+    .admin-sidebar-brand h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .admin-sidebar-brand .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(201, 146, 42, 0.2);
+      color: #F0C46B;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    .admin-sidebar nav { padding: 1.5rem 0; }
+
+    .admin-sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1.5rem;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: all 0.2s;
+      border-left: 3px solid transparent;
+    }
+
+    .admin-sidebar nav a:hover {
+      background: rgba(255,255,255,0.05);
+      color: white;
+    }
+
+    .admin-sidebar nav a.active {
+      background: rgba(201, 146, 42, 0.15);
+      color: #F0C46B;
+      border-left-color: #C9922A;
+    }
+
+    .admin-sidebar nav a i { width: 20px; height: 20px; }
+
+    .admin-main {
+      background: #FAFAF8;
+      padding: 2rem 3rem;
+      min-height: 100vh;
+    }
+
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      max-width: 100%;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .admin-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #0A0A0A;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #800020, #A82040);
+      color: white;
+      padding: 0.875rem 1.5rem;
+      border-radius: 12px;
+      border: none;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(128, 0, 32, 0.3);
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 1.5rem;
+      max-width: 100%;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid #E8E4DD;
+      padding: 1.5rem;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .card-header {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #F0EEEA;
+    }
+
+    .card-header h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #0A0A0A;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #E8E4DD;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      transition: all 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #C9922A;
+      box-shadow: 0 0 0 3px rgba(201, 146, 42, 0.1);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #C9922A, #F0C46B);
+      color: white;
+      padding: 0.875rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(201, 146, 42, 0.3);
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: 1px solid #E8E4DD;
+      border-radius: 8px;
+    }
+
+    .student-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .student-table th {
+      text-align: left;
+      padding: 0.75rem;
+      color: #6B6B6B;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid #E8E4DD;
+    }
+
+    .student-table td {
+      padding: 1rem 0.75rem;
+      border-bottom: 1px solid #F0EEEA;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .student-table tr:hover {
+      background: #FAFAF8;
+    }
+
+    .student-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .student-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #800020, #C9922A);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.375rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .status-badge.active {
+      background: rgba(16, 185, 129, 0.1);
+      color: #10b981;
+    }
+
+    .action-btn {
+      padding: 0.5rem;
+      background: transparent;
+      border: 1px solid #E8E4DD;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      background: #FAFAF8;
+      border-color: #C9922A;
+    }
+
+    @media (max-width: 1024px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .admin-sidebar { display: none; }
+      .admin-main { margin-left: 0; }
+      .admin-header { flex-direction: column; gap: 1rem; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-brand">
+        <img src="../assets/logo.jpg" alt="WI Logo">
+        <h2>WONDERFUL</h2>
+        <p style="color: rgba(255,255,255,0.6); font-size: 0.875rem;">INSTITUT</p>
+        <span class="badge">
+          <i data-lucide="shield" style="width: 14px; height: 14px;"></i>
+          Administrateur
+        </span>
+      </div>
+      <nav>
+        <a href="dashboard.html">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Tableau de bord</span>
+        </a>
+        <a href="students.html" class="active">
+          <i data-lucide="users"></i>
+          <span>�l�ves</span>
+        </a>
+        <a href="teachers.html">
+          <i data-lucide="user"></i>
+          <span>Enseignants</span>
+        </a>
+        <a href="classes.html">
+          <i data-lucide="layers"></i>
+          <span>Classes</span>
+        </a>
+        <a href="courses.html">
+          <i data-lucide="book-open"></i>
+          <span>Cours</span>
+        </a>
+        <a href="assignments.html">
+          <i data-lucide="clipboard-list"></i>
+          <span>Devoirs</span>
+        </a>
+        <a href="settings.html">
+          <i data-lucide="settings"></i>
+          <span>Param�tres</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <div class="admin-header">
+        <div>
+          <h1>Gestion des �l�ves</h1>
+          <p style="color: #6B6B6B;">Inscrire et g�rer les �l�ves de l'�tablissement</p>
+        </div>
+        <button class="btn-primary" onclick="document.getElementById('addForm').scrollIntoView({behavior: 'smooth'})">
+          <i data-lucide="user-plus"></i>
+          Nouvel �l�ve
+        </button>
+      </div>
+
+      <div class="content-grid">
+        <!-- Add Student Form -->
+        <div class="card" id="addForm">
+          <div class="card-header">
+            <h3>? Inscrire un �l�ve</h3>
+          </div>
+          <form id="studentForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Pr�nom *</label>
+                <input type="text" id="firstName" placeholder="ex: Marie" required>
+              </div>
+              <div class="form-group">
+                <label>Nom *</label>
+                <input type="text" id="lastName" placeholder="ex: Pierre" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Classe *</label>
+              <select id="classId" required>
+                <option value="">S�lectionner une classe</option>
+                <option value="6eme">6�me Ann�e Fondamentale</option>
+                <option value="7eme">7�me Ann�e Fondamentale</option>
+                <option value="8eme">8�me Ann�e Fondamentale</option>
+                <option value="9eme">9�me Ann�e Fondamentale</option>
+                <option value="second">Seconde G�n�rale</option>
+                <option value="premiere">Premi�re G�n�rale</option>
+                <option value="terminale">Terminale D</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Date de naissance</label>
+                <input type="date" id="dob">
+              </div>
+              <div class="form-group">
+                <label>Genre</label>
+                <select id="gender">
+                  <option value="">S�lectionner</option>
+                  <option value="M">Masculin</option>
+                  <option value="F">F�minin</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Nom du parent</label>
+              <input type="text" id="parentName" placeholder="ex: Mme Pierre">
+            </div>
+
+            <div class="form-group">
+              <label>T�l�phone du parent</label>
+              <input type="tel" id="parentPhone" placeholder="ex: +50937000001">
+            </div>
+
+            <div class="form-group">
+              <label>Email du parent</label>
+              <input type="email" id="parentEmail" placeholder="ex: parent@email.com">
+            </div>
+
+            <button type="submit" class="btn-submit">
+              ? Inscrire l'�l�ve
+            </button>
+          </form>
+        </div>
+
+        <!-- Students List -->
+        <div class="card">
+          <div class="card-header">
+            <h3>?? Liste des �l�ves</h3>
+          </div>
+
+          <div class="search-bar">
+            <input type="text" placeholder="?? Rechercher un �l�ve..." id="searchInput">
+          </div>
+
+          <table class="student-table">
+            <thead>
+              <tr>
+                <th>�l�ve</th>
+                <th>Classe</th>
+                <th>Genre</th>
+                <th>Parent</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody">
+              <tr>
+                <td>
+                  <div class="student-info">
+                    <div class="student-avatar">MP</div>
+                    <div>
+                      <div style="font-weight: 500;">Marie Pierre</div>
+                      <div style="font-size: 0.75rem; color: #6B6B6B;">WI-2025-0001</div>
+                    </div>
+                  </div>
+                </td>
+                <td>6�me A</td>
+                <td>F</td>
+                <td>Mme Pierre</td>
+                <td><span class="status-badge active">? Actif</span></td>
+                <td>
+                  <button class="action-btn"><i data-lucide="eye" style="width: 16px; height: 16px;"></i></button>
+                  <button class="action-btn"><i data-lucide="edit" style="width: 16px; height: 16px;"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="student-info">
+                    <div class="student-avatar">JB</div>
+                    <div>
+                      <div style="font-weight: 500;">Jean Baptiste</div>
+                      <div style="font-size: 0.75rem; color: #6B6B6B;">WI-2025-0002</div>
+                    </div>
+                  </div>
+                </td>
+                <td>6�me A</td>
+                <td>M</td>
+                <td>M. Baptiste</td>
+                <td><span class="status-badge active">? Actif</span></td>
+                <td>
+                  <button class="action-btn"><i data-lucide="eye" style="width: 16px; height: 16px;"></i></button>
+                  <button class="action-btn"><i data-lucide="edit" style="width: 16px; height: 16px;"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="student-info">
+                    <div class="student-avatar">GS</div>
+                    <div>
+                      <div style="font-weight: 500;">Gabriel Saint-Juste</div>
+                      <div style="font-size: 0.75rem; color: #6B6B6B;">WI-2025-0011</div>
+                    </div>
+                  </div>
+                </td>
+                <td>Terminale D</td>
+                <td>M</td>
+                <td>M. Saint-Juste</td>
+                <td><span class="status-badge active">? Actif</span></td>
+                <td>
+                  <button class="action-btn"><i data-lucide="eye" style="width: 16px; height: 16px;"></i></button>
+                  <button class="action-btn"><i data-lucide="edit" style="width: 16px; height: 16px;"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    lucide.createIcons()
+
+    // Form submission
+    document.getElementById('studentForm').addEventListener('submit', function(e) {
+      e.preventDefault()
+      
+      const firstName = document.getElementById('firstName').value
+      const lastName = document.getElementById('lastName').value
+      const className = document.getElementById('classId').value
+      
+      // Show success message
+      const notification = document.createElement('div')
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        z-index: 1000;
+        animation: slideIn 0.3s ease;
+      `
+      notification.innerHTML = `? �l�ve ${firstName} ${lastName} inscrit avec succ�s!`
+      document.body.appendChild(notification)
+      
+      setTimeout(() => notification.remove(), 3000)
+      this.reset()
+    })
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+﻿/* Design System Tokens for GWA */
+:root {
+  --font-family: 'Sora', system-ui, sans-serif;
+  --scale-1: 0.85rem;
+  --scale-2: 1rem;
+  --scale-3: 1.3rem;
+  --scale-4: 1.8rem;
+  --scale-5: 2.6rem;
+
+  --space-1: 6px;
+  --space-2: 10px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 36px;
+
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --accent: #6b7d3a;
+  --accent-soft: rgba(107, 125, 58, 0.18);
+}
+
+.token-badge {
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.token-card {
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  padding: var(--space-4);
+}
+

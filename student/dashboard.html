@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Étudiant | WONDERFUL INSTITUT</title>
+  <link rel="icon" href="../assets/logo.jpg">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <style>
+    .student-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    .student-sidebar {
+      background: linear-gradient(180deg, #800020 0%, #600018 100%);
+      color: white;
+      padding: 2rem 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .student-sidebar-brand {
+      padding: 0 1.5rem 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .student-sidebar-brand img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid #C9922A;
+      margin-bottom: 1rem;
+    }
+
+    .student-sidebar-brand h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .student-sidebar-brand .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(201, 146, 42, 0.2);
+      color: #F0C46B;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    .student-sidebar nav { padding: 1.5rem 0; }
+
+    .student-sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1.5rem;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: all 0.2s;
+      border-left: 3px solid transparent;
+    }
+
+    .student-sidebar nav a:hover {
+      background: rgba(255,255,255,0.05);
+      color: white;
+    }
+
+    .student-sidebar nav a.active {
+      background: rgba(201, 146, 42, 0.15);
+      color: #F0C46B;
+      border-left-color: #C9922A;
+    }
+
+    .student-sidebar nav a i { width: 20px; height: 20px; }
+
+    .student-main {
+      background: #FAFAF8;
+      padding: 2rem 3rem;
+      min-height: 100vh;
+    }
+
+    .student-header {
+      margin-bottom: 2rem;
+      max-width: 100%;
+    }
+
+    .student-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #0A0A0A;
+      margin-bottom: 0.5rem;
+    }
+
+    .welcome-banner {
+      background: linear-gradient(135deg, #800020 0%, #A82040 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 16px;
+      margin-bottom: 2rem;
+      max-width: 100%;
+    }
+
+    .welcome-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .welcome-banner p {
+      opacity: 0.9;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      max-width: 100%;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 16px;
+      border: 1px solid #E8E4DD;
+      transition: all 0.2s;
+      max-width: 100%;
+    }
+
+    .stat-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      transform: translateY(-2px);
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .stat-icon.blue { background: rgba(220, 38, 38, 0.1); color: #DC2626; }
+    .stat-icon.orange { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+    .stat-icon.green { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+    .stat-icon.purple { background: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0A0A0A;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      color: #6B6B6B;
+      font-size: 0.875rem;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+      max-width: 100%;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid #E8E4DD;
+      padding: 1.5rem;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-header h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+
+    .homework-item {
+      padding: 1rem;
+      background: #FAFAF8;
+      border-left: 4px solid #C9922A;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 0.75rem;
+      transition: all 0.2s;
+    }
+
+    .homework-item:hover {
+      background: #F5F3EF;
+      transform: translateX(4px);
+    }
+
+    .homework-item.urgent {
+      border-left-color: #ef4444;
+      background: rgba(239, 68, 68, 0.05);
+    }
+
+    .homework-title {
+      font-weight: 600;
+      margin-bottom: 0.375rem;
+    }
+
+    .homework-meta {
+      font-size: 0.875rem;
+      color: #6B6B6B;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.375rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .badge-urgent {
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+    }
+
+    .badge-success {
+      background: rgba(16, 185, 129, 0.1);
+      color: #10b981;
+    }
+
+    .schedule-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid #F0EEEA;
+    }
+
+    .schedule-item:last-child {
+      border-bottom: none;
+    }
+
+    .schedule-time {
+      min-width: 60px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #800020;
+    }
+
+    .schedule-content h4 {
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .schedule-content p {
+      font-size: 0.75rem;
+      color: #6B6B6B;
+    }
+
+    .grade-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem;
+      background: #FAFAF8;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+    }
+
+    .grade-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #800020;
+    }
+
+    @media (max-width: 1024px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .student-layout {
+        grid-template-columns: 1fr;
+      }
+      .student-sidebar { 
+        display: none;
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 100;
+        width: 280px;
+      }
+      .student-sidebar.mobile-open {
+        display: block;
+      }
+      .student-main { 
+        margin-left: 0;
+        padding: 1.5rem;
+      }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="student-layout">
+    <!-- Sidebar -->
+    <aside class="student-sidebar">
+      <div class="student-sidebar-brand">
+        <img src="../assets/logo.jpg" alt="WI Logo">
+        <h2>WONDERFUL</h2>
+        <p style="color: rgba(255,255,255,0.6); font-size: 0.875rem;">INSTITUT</p>
+        <span class="badge">
+          <i data-lucide="graduation-cap" style="width: 14px; height: 14px;"></i>
+          Étudiant
+        </span>
+      </div>
+      <nav>
+        <a href="dashboard.html" class="active">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Tableau de bord</span>
+        </a>
+        <a href="courses.html">
+          <i data-lucide="book-open"></i>
+          <span>Mes Cours</span>
+        </a>
+        <a href="homework.html">
+          <i data-lucide="clipboard-list"></i>
+          <span>Devoirs</span>
+        </a>
+        <a href="grades.html">
+          <i data-lucide="award"></i>
+          <span>Mes Notes</span>
+        </a>
+        <a href="schedule.html">
+          <i data-lucide="calendar"></i>
+          <span>Emploi du temps</span>
+        </a>
+        <a href="profile.html">
+          <i data-lucide="user"></i>
+          <span>Mon Profil</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="student-main">
+      <div class="student-header">
+        <h1>Bonjour, Marie ! 👋</h1>
+        <p style="color: #6B6B6B;">6ème Année Fondamentale A • Semaine du 20 novembre 2024</p>
+      </div>
+
+      <!-- Welcome Banner -->
+      <div class="welcome-banner">
+        <h2>📚 Tu as 3 devoirs cette semaine</h2>
+        <p>Prochain cours : Mathématiques à 10h30 • N'oublie pas de rendre ton exercice de français !</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <i data-lucide="book-open"></i>
+          </div>
+          <div class="stat-value">12</div>
+          <div class="stat-label">Cours disponibles</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange">
+            <i data-lucide="clipboard-list"></i>
+          </div>
+          <div class="stat-value">3</div>
+          <div class="stat-label">Devoirs à rendre</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <i data-lucide="trending-up"></i>
+          </div>
+          <div class="stat-value">14.5</div>
+          <div class="stat-label">Moyenne générale /20</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple">
+            <i data-lucide="calendar"></i>
+          </div>
+          <div class="stat-value">6</div>
+          <div class="stat-label">Cours cette semaine</div>
+        </div>
+      </div>
+
+      <!-- Content Grid -->
+      <div class="content-grid">
+        <!-- Homework -->
+        <div class="card">
+          <div class="card-header">
+            <h3>📝 Devoirs à rendre</h3>
+            <a href="homework.html" style="color: #C9922A; font-size: 0.875rem; font-weight: 500;">Voir tout →</a>
+          </div>
+
+          <div class="homework-item urgent">
+            <div class="homework-title">Exercices Équations - Chapitre 3</div>
+            <div class="homework-meta">
+              <span>📐 Mathématiques</span>
+              <span>⏰ Pour le 25 nov.</span>
+              <span class="badge badge-urgent">Urgent</span>
+            </div>
+          </div>
+
+          <div class="homework-item">
+            <div class="homework-title">Rédaction : Mon weekend préféré</div>
+            <div class="homework-meta">
+              <span>📖 Français</span>
+              <span>⏰ Pour le 28 nov.</span>
+            </div>
+          </div>
+
+          <div class="homework-item">
+            <div class="homework-title">Lecture : Histoire d'Haïti - Chapitre 5</div>
+            <div class="homework-meta">
+              <span>🌍 Histoire-Géo</span>
+              <span>⏰ Pour le 30 nov.</span>
+              <span class="badge badge-success">À temps</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Schedule & Grades -->
+        <div style="display: grid; gap: 1.5rem;">
+          <!-- Today's Schedule -->
+          <div class="card">
+            <div class="card-header">
+              <h3>📅 Aujourd'hui</h3>
+            </div>
+
+            <div class="schedule-item">
+              <div class="schedule-time">8h00</div>
+              <div class="schedule-content">
+                <h4>Français</h4>
+                <p>Mme Louis • Salle 12</p>
+              </div>
+            </div>
+
+            <div class="schedule-item">
+              <div class="schedule-time">10h30</div>
+              <div class="schedule-content">
+                <h4>Mathématiques</h4>
+                <p>M. Baptiste • Salle 8</p>
+              </div>
+            </div>
+
+            <div class="schedule-item">
+              <div class="schedule-time">14h00</div>
+              <div class="schedule-content">
+                <h4>Sciences Naturelles</h4>
+                <p>M. Dubois • Labo 2</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Grades -->
+          <div class="card">
+            <div class="card-header">
+              <h3>📊 Dernières notes</h3>
+            </div>
+
+            <div class="grade-item">
+              <div>
+                <div style="font-weight: 500;">Quiz Fractions</div>
+                <div style="font-size: 0.75rem; color: #6B6B6B;">Mathématiques</div>
+              </div>
+              <div class="grade-value">16/20</div>
+            </div>
+
+            <div class="grade-item">
+              <div>
+                <div style="font-weight: 500;">Rédaction</div>
+                <div style="font-size: 0.75rem; color: #6B6B6B;">Français</div>
+              </div>
+              <div class="grade-value">13/20</div>
+            </div>
+
+            <div class="grade-item">
+              <div>
+                <div style="font-weight: 500;">Exposé Écosystèmes</div>
+                <div style="font-size: 0.75rem; color: #6B6B6B;">Sciences</div>
+              </div>
+              <div class="grade-value">15/20</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    lucide.createIcons()
+  </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de bord | WONDERFUL INSTITUT</title>
+  <link rel="icon" href="../assets/logo.jpg">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <style>
+    .teacher-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    .teacher-sidebar {
+      background: linear-gradient(180deg, #800020 0%, #600018 100%);
+      color: white;
+      padding: 2rem 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .teacher-sidebar-brand {
+      padding: 0 1.5rem 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .teacher-sidebar-brand img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid #C9922A;
+      margin-bottom: 1rem;
+    }
+
+    .teacher-sidebar-brand h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .teacher-sidebar-brand .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(201, 146, 42, 0.2);
+      color: #F0C46B;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    .teacher-sidebar nav { padding: 1.5rem 0; }
+
+    .teacher-sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1.5rem;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: all 0.2s;
+      border-left: 3px solid transparent;
+    }
+
+    .teacher-sidebar nav a:hover {
+      background: rgba(255,255,255,0.05);
+      color: white;
+    }
+
+    .teacher-sidebar nav a.active {
+      background: rgba(201, 146, 42, 0.15);
+      color: #F0C46B;
+      border-left-color: #C9922A;
+    }
+
+    .teacher-sidebar nav a i { width: 20px; height: 20px; }
+
+    .teacher-main {
+      background: #FAFAF8;
+      padding: 2rem 3rem;
+      min-height: 100vh;
+    }
+
+    .teacher-header {
+      margin-bottom: 2rem;
+    }
+
+    .teacher-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #0A0A0A;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid #E8E4DD;
+      padding: 1.5rem;
+    }
+
+    .stat-card h3 {
+      font-size: 0.875rem;
+      color: #6B6B6B;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #800020;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .content-section {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid #E8E4DD;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .content-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: #800020;
+    }
+
+    .homework-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .homework-table th {
+      background: #F7F5F0;
+      padding: 1rem 1.5rem;
+      text-align: left;
+      font-weight: 600;
+      color: #800020;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .homework-table td {
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid #E8E4DD;
+    }
+
+    .homework-table tr:hover {
+      background: #FAFAF8;
+    }
+
+    @media (max-width: 768px) {
+      .teacher-layout {
+        grid-template-columns: 1fr;
+      }
+      .teacher-sidebar { 
+        display: none;
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 100;
+        width: 280px;
+      }
+      .teacher-sidebar.mobile-open {
+        display: block;
+      }
+      .teacher-main { 
+        margin-left: 0;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="teacher-layout">
+    <!-- Sidebar -->
+    <aside class="teacher-sidebar">
+      <div class="teacher-sidebar-brand">
+        <img src="../assets/logo.jpg" alt="WI Logo">
+        <h2>WONDERFUL</h2>
+        <p style="color: rgba(255,255,255,0.6); font-size: 0.875rem;">INSTITUT</p>
+        <span class="badge"><i data-lucide="briefcase" style="width: 14px; height: 14px;"></i> Enseignant</span>
+      </div>
+      <nav>
+        <a href="index.html" class="active"><i data-lucide="layout-dashboard"></i>Tableau de bord</a>
+        <a href="courses.html"><i data-lucide="book-open"></i>Mes Cours</a>
+        <a href="assignments.html"><i data-lucide="clipboard-list"></i>Devoirs</a>
+        <a href="grades.html"><i data-lucide="award"></i>Notes</a>
+        <a href="uploads.html"><i data-lucide="upload"></i>Documents</a>
+        <a href="profile.html"><i data-lucide="user"></i>Profil</a>
+        <a href="../pages/login.html" style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;"><i data-lucide="log-out"></i>Déconnexion</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="teacher-main">
+      <div class="teacher-header">
+        <h1>Tableau de bord Enseignant</h1>
+        <p style="color: #6B6B6B;">Suivi des classes, création de devoirs et saisie des notes</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Classes suivies</h3>
+          <div class="stat-value">5</div>
+        </div>
+        <div class="stat-card">
+          <h3>Devoirs actifs</h3>
+          <div class="stat-value">18</div>
+        </div>
+        <div class="stat-card">
+          <h3>Remises récentes</h3>
+          <div class="stat-value">72</div>
+        </div>
+      </div>
+
+      <div class="content-section">
+        <h2>Remises en attente</h2>
+        <table class="homework-table">
+          <thead>
+            <tr>
+              <th>Étudiant</th>
+              <th>Devoir</th>
+              <th>Classe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Jean P.</strong></td>
+              <td>Projet sciences</td>
+              <td>Secondaire 3</td>
+            </tr>
+            <tr>
+              <td><strong>Ruth L.</strong></td>
+              <td>Rédaction littéraire</td>
+              <td>Secondaire 2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

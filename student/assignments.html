@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devoirs | WONDERFUL INSTITUT</title>
+  <link rel="icon" href="../assets/logo.jpg">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <style>
+    .student-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    .student-sidebar {
+      background: linear-gradient(180deg, #800020 0%, #600018 100%);
+      color: white;
+      padding: 2rem 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .student-sidebar-brand {
+      padding: 0 1.5rem 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .student-sidebar-brand img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid #C9922A;
+      margin-bottom: 1rem;
+    }
+
+    .student-sidebar-brand h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .student-sidebar-brand .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(201, 146, 42, 0.2);
+      color: #F0C46B;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    .student-sidebar nav { padding: 1.5rem 0; }
+
+    .student-sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1.5rem;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: all 0.2s;
+      border-left: 3px solid transparent;
+    }
+
+    .student-sidebar nav a:hover {
+      background: rgba(255,255,255,0.05);
+      color: white;
+    }
+
+    .student-sidebar nav a.active {
+      background: rgba(201, 146, 42, 0.15);
+      color: #F0C46B;
+      border-left-color: #C9922A;
+    }
+
+    .student-sidebar nav a i { width: 20px; height: 20px; }
+
+    .student-main {
+      background: #FAFAF8;
+      padding: 2rem 3rem;
+      min-height: 100vh;
+    }
+
+    .student-header {
+      margin-bottom: 2rem;
+    }
+
+    .student-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #0A0A0A;
+    }
+
+    .homework-table {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid #E8E4DD;
+      overflow: hidden;
+    }
+
+    .homework-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .homework-table th {
+      background: #F7F5F0;
+      padding: 1rem 1.5rem;
+      text-align: left;
+      font-weight: 600;
+      color: #800020;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .homework-table td {
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid #E8E4DD;
+    }
+
+    .homework-table tr:hover {
+      background: #FAFAF8;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.375rem 0.875rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .status-pending {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .status-submitted {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    @media (max-width: 768px) {
+      .student-layout {
+        grid-template-columns: 1fr;
+      }
+      .student-sidebar { 
+        display: none;
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 100;
+        width: 280px;
+      }
+      .student-sidebar.mobile-open {
+        display: block;
+      }
+      .student-main { 
+        margin-left: 0;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="student-layout">
+    <!-- Sidebar -->
+    <aside class="student-sidebar">
+      <div class="student-sidebar-brand">
+        <img src="../assets/logo.jpg" alt="WI Logo">
+        <h2>WONDERFUL</h2>
+        <p style="color: rgba(255,255,255,0.6); font-size: 0.875rem;">INSTITUT</p>
+        <span class="badge"><i data-lucide="graduation-cap" style="width: 14px; height: 14px;"></i> Étudiant</span>
+      </div>
+      <nav>
+        <a href="dashboard.html"><i data-lucide="layout-dashboard"></i>Tableau de bord</a>
+        <a href="courses.html"><i data-lucide="book-open"></i>Mes Cours</a>
+        <a href="grades.html"><i data-lucide="award"></i>Mes Notes</a>
+        <a href="homework.html"><i data-lucide="clipboard-list"></i>Devoirs</a>
+        <a href="assignments.html" class="active"><i data-lucide="file-text"></i>Travaux</a>
+        <a href="schedule.html"><i data-lucide="calendar"></i>Emploi du temps</a>
+        <a href="profile.html"><i data-lucide="user"></i>Profil</a>
+        <a href="../pages/login.html" style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;"><i data-lucide="log-out"></i>Déconnexion</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="student-main">
+      <div class="student-header">
+        <h1>Mes Travaux</h1>
+        <p style="color: #6B6B6B;">Soumettre vos devoirs et projets</p>
+      </div>
+
+      <div class="homework-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Devoir</th>
+              <th>Cours</th>
+              <th>Échéance</th>
+              <th>Statut</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rédaction littéraire</strong></td>
+              <td>Français</td>
+              <td>20 Avril 2026</td>
+              <td><span class="status-badge status-pending">En attente</span></td>
+              <td><button class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">Soumettre</button></td>
+            </tr>
+            <tr>
+              <td><strong>Projet sciences</strong></td>
+              <td>Sciences</td>
+              <td>25 Avril 2026</td>
+              <td><span class="status-badge status-submitted">Soumis</span></td>
+              <td><button class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.875rem;" disabled>Voir</button></td>
+            </tr>
+            <tr>
+              <td><strong>Exercices mathématiques</strong></td>
+              <td>Mathématiques</td>
+              <td>18 Avril 2026</td>
+              <td><span class="status-badge status-pending">En attente</span></td>
+              <td><button class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">Soumettre</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

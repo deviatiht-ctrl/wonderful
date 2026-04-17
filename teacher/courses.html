@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes Cours | WONDERFUL INSTITUT</title>
+  <link rel="icon" href="../assets/logo.jpg">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <style>
+    .teacher-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    .teacher-sidebar {
+      background: linear-gradient(180deg, #800020 0%, #600018 100%);
+      color: white;
+      padding: 2rem 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .teacher-sidebar-brand {
+      padding: 0 1.5rem 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .teacher-sidebar-brand img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid #C9922A;
+      margin-bottom: 1rem;
+    }
+
+    .teacher-sidebar-brand h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .teacher-sidebar-brand .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(201, 146, 42, 0.2);
+      color: #F0C46B;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    .teacher-sidebar nav { padding: 1.5rem 0; }
+
+    .teacher-sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1.5rem;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: all 0.2s;
+      border-left: 3px solid transparent;
+    }
+
+    .teacher-sidebar nav a:hover {
+      background: rgba(255,255,255,0.05);
+      color: white;
+    }
+
+    .teacher-sidebar nav a.active {
+      background: rgba(201, 146, 42, 0.15);
+      color: #F0C46B;
+      border-left-color: #C9922A;
+    }
+
+    .teacher-sidebar nav a i { width: 20px; height: 20px; }
+
+    .teacher-main {
+      background: #FAFAF8;
+      padding: 2rem 3rem;
+      min-height: 100vh;
+    }
+
+    .teacher-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      max-width: 100%;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .teacher-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #0A0A0A;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #800020, #A82040);
+      color: white;
+      padding: 0.875rem 1.5rem;
+      border-radius: 12px;
+      border: none;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(128, 0, 32, 0.3);
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-width: 100%;
+    }
+
+    .course-card {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid #E8E4DD;
+      overflow: hidden;
+      transition: all 0.2s;
+      max-width: 100%;
+    }
+
+    .course-card:hover {
+      box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+      transform: translateY(-4px);
+    }
+
+    .course-banner {
+      height: 160px;
+      background: linear-gradient(135deg, #800020, #C9922A);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    .course-banner i {
+      width: 48px;
+      height: 48px;
+    }
+
+    .course-content {
+      padding: 1.5rem;
+    }
+
+    .course-class {
+      font-size: 0.75rem;
+      color: #C9922A;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .course-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .course-meta {
+      font-size: 0.875rem;
+      color: #6B6B6B;
+      margin-bottom: 1rem;
+    }
+
+    .course-stats {
+      display: flex;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #F0EEEA;
+    }
+
+    .course-stat {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: 0.75rem;
+      color: #6B6B6B;
+    }
+
+    .course-stat i {
+      width: 16px;
+      height: 16px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      max-width: 600px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-header h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #E8E4DD;
+      border-radius: 8px;
+      font-size: 0.875rem;
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #C9922A, #F0C46B);
+      color: white;
+      padding: 0.875rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(201, 146, 42, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      .teacher-sidebar { display: none; }
+      .teacher-main { margin-left: 0; }
+      .teacher-header { flex-direction: column; gap: 1rem; align-items: flex-start; }
+      .courses-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="teacher-layout">
+    <!-- Sidebar -->
+    <aside class="teacher-sidebar">
+      <div class="teacher-sidebar-brand">
+        <img src="../assets/logo.jpg" alt="WI Logo">
+        <h2>WONDERFUL</h2>
+        <p style="color: rgba(255,255,255,0.6); font-size: 0.875rem;">INSTITUT</p>
+        <span class="badge">
+          <i data-lucide="book-open" style="width: 14px; height: 14px;"></i>
+          Professeur
+        </span>
+      </div>
+      <nav>
+        <a href="dashboard.html">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Tableau de bord</span>
+        </a>
+        <a href="courses.html" class="active">
+          <i data-lucide="book-open"></i>
+          <span>Mes cours</span>
+        </a>
+        <a href="assignments.html">
+          <i data-lucide="clipboard-list"></i>
+          <span>Devoirs</span>
+        </a>
+        <a href="grades.html">
+          <i data-lucide="award"></i>
+          <span>Notes</span>
+        </a>
+        <a href="uploads.html">
+          <i data-lucide="upload"></i>
+          <span>T�l�versements</span>
+        </a>
+        <a href="profile.html">
+          <i data-lucide="user"></i>
+          <span>Profil</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="teacher-main">
+      <div class="teacher-header">
+        <div>
+          <h1>Mes Cours</h1>
+          <p style="color: #6B6B6B;">G�rer et cr�er du contenu p�dagogique</p>
+        </div>
+        <button class="btn-primary" onclick="document.getElementById('createModal').classList.add('active')">
+          <i data-lucide="plus"></i>
+          Nouveau cours
+        </button>
+      </div>
+
+      <!-- Courses Grid -->
+      <div class="courses-grid">
+        <!-- Course 1 -->
+        <div class="course-card">
+          <div class="course-banner">
+            <i data-lucide="calculator"></i>
+          </div>
+          <div class="course-content">
+            <div class="course-class">6�me Ann�e Fondamentale</div>
+            <h3 class="course-title">Introduction aux �quations</h3>
+            <p class="course-meta">Math�matiques � Publi� le 15 nov.</p>
+            <div class="course-stats">
+              <div class="course-stat">
+                <i data-lucide="file-text"></i>
+                <span>3 le�ons</span>
+              </div>
+              <div class="course-stat">
+                <i data-lucide="users"></i>
+                <span>35 �l�ves</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 2 -->
+        <div class="course-card">
+          <div class="course-banner" style="background: linear-gradient(135deg, #10b981, #059669);">
+            <i data-lucide="atom"></i>
+          </div>
+          <div class="course-content">
+            <div class="course-class">Terminale D</div>
+            <h3 class="course-title">M�canique Newtonienne</h3>
+            <p class="course-meta">Physique-Chimie � Publi� le 18 nov.</p>
+            <div class="course-stats">
+              <div class="course-stat">
+                <i data-lucide="file-text"></i>
+                <span>5 le�ons</span>
+              </div>
+              <div class="course-stat">
+                <i data-lucide="users"></i>
+                <span>25 �l�ves</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 3 -->
+        <div class="course-card">
+          <div class="course-banner" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+            <i data-lucide="percent"></i>
+          </div>
+          <div class="course-content">
+            <div class="course-class">9�me Ann�e Fondamentale</div>
+            <h3 class="course-title">Fractions et Pourcentages</h3>
+            <p class="course-meta">Math�matiques � Publi� le 20 nov.</p>
+            <div class="course-stats">
+              <div class="course-stat">
+                <i data-lucide="file-text"></i>
+                <span>4 le�ons</span>
+              </div>
+              <div class="course-stat">
+                <i data-lucide="users"></i>
+                <span>30 �l�ves</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create Course Modal -->
+  <div class="modal" id="createModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>? Cr�er un nouveau cours</h3>
+        <button class="close-btn" onclick="document.getElementById('createModal').classList.remove('active')">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="courseForm">
+        <div class="form-group">
+          <label>Titre du cours *</label>
+          <input type="text" placeholder="ex: Introduction aux �quations" required>
+        </div>
+
+        <div class="form-group">
+          <label>Classe *</label>
+          <select required>
+            <option value="">S�lectionner une classe</option>
+            <option>6�me Ann�e Fondamentale A</option>
+            <option>9�me Ann�e Fondamentale A</option>
+            <option>Terminale D</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Type de contenu</label>
+          <select>
+            <option>Le�on</option>
+            <option>Exercice</option>
+            <option>Document</option>
+            <option>Vid�o</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea placeholder="Description du cours..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Contenu</label>
+          <textarea placeholder="Contenu d�taill� du cours..." style="min-height: 200px;"></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">? Publier le cours</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons()
+
+    document.getElementById('courseForm').addEventListener('submit', function(e) {
+      e.preventDefault()
+      
+      const notification = document.createElement('div')
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        z-index: 1000;
+      `
+      notification.innerHTML = '? Cours publi� avec succ�s!'
+      document.body.appendChild(notification)
+      
+      setTimeout(() => {
+        notification.remove()
+        document.getElementById('createModal').classList.remove('active')
+      }, 2000)
+    })
+  </script>
+</body>
+</html>

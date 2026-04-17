@@ -1,0 +1,268 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | WONDERFUL INSTITUT</title>
+  <link rel="icon" type="image/jpeg" href="../assets/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/navbar.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/pages/contact.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-container">
+      <a href="../" class="navbar-brand">
+        <img src="../assets/logo.jpg" alt="WONDERFUL INSTITUT" width="36" height="36">
+        <span>WONDERFUL INSTITUT</span>
+      </a>
+      <div class="navbar-menu-container">
+        <ul class="navbar-menu">
+          <li><a href="../" data-i18n="nav.home">Accueil</a></li>
+          <li><a href="about.html" data-i18n="nav.about">�Ã€ propos</a></li>
+          <li><a href="programs.html" data-i18n="nav.programs">Programmes</a></li>
+          <li><a href="news.html" data-i18n="nav.news">Actualit�s</a></li>
+          <li><a href="contact.html" class="active" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="navbar-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="kr">KR</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="login.html" class="btn btn-primary" data-i18n="nav.login">Connexion</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO CONTACT -->
+  <section class="contact-hero">
+    <div class="container">
+      <div class="contact-hero-content">
+        <h1 class="scroll-reveal">Contactez-nous</h1>
+        <p class="scroll-reveal">Nous sommes � votre �coute pour toute question sur les inscriptions, nos programmes ou visites du campus.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT INFO CARDS -->
+  <section class="section contact-info-section">
+    <div class="container">
+      <div class="contact-info-grid">
+        <div class="contact-card scroll-reveal">
+          <i data-lucide="phone" class="contact-icon"></i>
+          <h3>T�l�phone</h3>
+          <a href="tel:+50937000026" class="contact-link">+509 3700-0026</a>
+          <a href="tel:+50944000026" class="contact-link">+509 4400-0026</a>
+        </div>
+        <div class="contact-card scroll-reveal">
+          <i data-lucide="mail" class="contact-icon"></i>
+          <h3>Email</h3>
+          <a href="mailto:info@greaterworksacademy.ht" class="contact-link">info@greaterworksacademy.ht</a>
+          <p class="contact-note">Nous r�pondons sous 24h</p>
+        </div>
+        <div class="contact-card scroll-reveal">
+          <i data-lucide="map-pin" class="contact-icon"></i>
+          <h3>Adresse</h3>
+          <p class="contact-address">Rue J. Roumain #26<br>Delmas 33, Port-au-Prince<br>Ha�ti</p>
+        </div>
+        <div class="contact-card scroll-reveal">
+          <i data-lucide="clock" class="contact-icon"></i>
+          <h3>Heures d'ouverture</h3>
+          <p class="contact-hours">Lundi - Vendredi: 7h30 - 16h00<br>Samedi: 8h00 - 12h00</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM + MAP -->
+  <section class="section contact-form-section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-form-wrapper scroll-reveal">
+          <h2>Envoyez-nous un message</h2>
+          <form class="contact-form" id="contactForm">
+            <div class="form-group">
+              <label class="form-label" for="name">Nom Complet *</label>
+              <input type="text" id="name" name="name" class="form-input" required placeholder="Votre nom complet">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email *</label>
+              <input type="email" id="email" name="email" class="form-input" required placeholder="votre@email.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">T�l�phone</label>
+              <input type="tel" id="phone" name="phone" class="form-input" placeholder="+509 XXXX-XXXX">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="subject">Sujet</label>
+              <select id="subject" name="subject" class="form-select">
+                <option value="">S�lectionnez un sujet</option>
+                <option value="inscription">Inscription</option>
+                <option value="information">Demande d'information</option>
+                <option value="visite">Planifier une visite</option>
+                <option value="support">Support technique</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="message">Message *</label>
+              <textarea id="message" name="message" class="form-textarea" rows="6" required placeholder="Votre message..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              <i data-lucide="send"></i>
+              Envoyer le message
+            </button>
+          </form>
+        </div>
+        <div class="contact-map scroll-reveal">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3772.123456789!2d-72.285123456789!3d18.54123456789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8eb8a1234567890%3A0x123456789abcdef!2sDelmas%2033%2C%20Port-au-Prince%2C%20Haiti!5e0!3m2!1sfr!2sht!4v1234567890123!5m2!1sfr!2sht" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="../assets/logo.jpg" alt="WI" width="64" height="64">
+            <div>
+              <h3>WONDERFUL INSTITUT</h3>
+              <p>Rue J. Roumain #26, Delmas 33<br>Port-au-Prince, Ha�ti</p>
+            </div>
+          </div>
+          <div class="footer-social">
+            <i data-lucide="facebook" class="social-icon"></i>
+            <i data-lucide="instagram" class="social-icon"></i>
+            <i data-lucide="youtube" class="social-icon"></i>
+          </div>
+        </div>
+        <div class="footer-nav">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="../">Accueil</a></li>
+            <li><a href="about.html">�Ã€ propos</a></li>
+            <li><a href="programs.html">Programmes</a></li>
+            <li><a href="news.html">Actualit�s</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-programs">
+          <h4>Programmes</h4>
+          <ul>
+            <li><a href="#">Pr�scolaire</a></li>
+            <li><a href="#">Fondamental 1-2</a></li>
+            <li><a href="#">Coll�ge</a></li>
+            <li><a href="#">Lyc�e</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <ul>
+            <li>
+              <i data-lucide="map-pin"></i>
+              <span>Rue J. Roumain #26, Delmas 33</span>
+            </li>
+            <li>
+              <i data-lucide="phone"></i>
+              <span>+509 3700-0026</span>
+            </li>
+            <li>
+              <i data-lucide="mail"></i>
+              <span>info@greaterworksacademy.ht</span>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Votre email" class="form-input" required>
+            <button type="submit" class="btn btn-gold">S'abonner</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>� 2026 WONDERFUL INSTITUT. Tous droits r�serv�s. Port-au-Prince, Ha�ti.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM NAVBAR -->
+  <nav class="bottom-navbar">
+    <a href="../" class="bottom-nav-item">
+      <i data-lucide="home"></i>
+      <span>Accueil</span>
+    </a>
+    <a href="about.html" class="bottom-nav-item">
+      <i data-lucide="info"></i>
+      <span>�Ã€ propos</span>
+    </a>
+    <a href="programs.html" class="bottom-nav-item">
+      <i data-lucide="layers"></i>
+      <span>Programmes</span>
+    </a>
+    <a href="news.html" class="bottom-nav-item">
+      <i data-lucide="newspaper"></i>
+      <span>Actualit�s</span>
+    </a>
+    <a href="contact.html" class="bottom-nav-item active">
+      <i data-lucide="mail"></i>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <!-- Scripts -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons()
+        console.log('? Lucide icons created')
+      }
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible')
+            observer.unobserve(entry.target)
+          }
+        })
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' })
+      
+      document.querySelectorAll('.scroll-reveal').forEach(el => {
+        observer.observe(el)
+      })
+      
+      // Form submission
+      const form = document.getElementById('contactForm')
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault()
+          alert('Merci pour votre message ! Nous vous r�pondrons sous 24h.')
+          form.reset()
+        })
+      }
+      
+      console.log('? Contact page initialized')
+    })
+  </script>
+</body>
+</html>

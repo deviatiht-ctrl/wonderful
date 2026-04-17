@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Professeur | WONDERFUL INSTITUT</title>
+  <link rel="icon" href="../assets/logo.jpg">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <style>
+    .teacher-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    .teacher-sidebar {
+      background: linear-gradient(180deg, #800020 0%, #600018 100%);
+      color: white;
+      padding: 2rem 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .teacher-sidebar-brand {
+      padding: 0 1.5rem 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .teacher-sidebar-brand img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid #C9922A;
+      margin-bottom: 1rem;
+    }
+
+    .teacher-sidebar-brand h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .teacher-sidebar-brand .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(201, 146, 42, 0.2);
+      color: #F0C46B;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    .teacher-sidebar nav { padding: 1.5rem 0; }
+
+    .teacher-sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1.5rem;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: all 0.2s;
+      border-left: 3px solid transparent;
+    }
+
+    .teacher-sidebar nav a:hover {
+      background: rgba(255,255,255,0.05);
+      color: white;
+    }
+
+    .teacher-sidebar nav a.active {
+      background: rgba(201, 146, 42, 0.15);
+      color: #F0C46B;
+      border-left-color: #C9922A;
+    }
+
+    .teacher-sidebar nav a i { width: 20px; height: 20px; }
+
+    .teacher-main {
+      background: #FAFAF8;
+      padding: 2rem 3rem;
+      min-height: 100vh;
+    }
+
+    .teacher-header {
+      margin-bottom: 2rem;
+      max-width: 100%;
+    }
+
+    .teacher-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #0A0A0A;
+      margin-bottom: 0.5rem;
+    }
+
+    .welcome-card {
+      background: linear-gradient(135deg, #800020, #A82040);
+      color: white;
+      padding: 2rem;
+      border-radius: 16px;
+      margin-bottom: 2rem;
+      max-width: 100%;
+    }
+
+    .welcome-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .welcome-card p {
+      opacity: 0.9;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      max-width: 100%;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 16px;
+      border: 1px solid #E8E4DD;
+      transition: all 0.2s;
+    }
+
+    .stat-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      transform: translateY(-2px);
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .stat-icon.blue { background: rgba(220, 38, 38, 0.1); color: #DC2626; }
+    .stat-icon.gold { background: rgba(201, 146, 42, 0.1); color: #C9922A; }
+    .stat-icon.green { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+    .stat-icon.purple { background: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0A0A0A;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      color: #6B6B6B;
+      font-size: 0.875rem;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+      max-width: 100%;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid #E8E4DD;
+      padding: 1.5rem;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-header h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+
+    .class-item {
+      padding: 1rem;
+      background: #FAFAF8;
+      border: 1px solid #E8E4DD;
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      transition: all 0.2s;
+    }
+
+    .class-item:hover {
+      background: white;
+      border-color: #C9922A;
+    }
+
+    .class-item-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .class-name {
+      font-weight: 600;
+      color: #0A0A0A;
+    }
+
+    .class-meta {
+      font-size: 0.875rem;
+      color: #6B6B6B;
+    }
+
+    .homework-item {
+      padding: 1rem;
+      border-left: 3px solid #C9922A;
+      background: #FAFAF8;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 0.75rem;
+    }
+
+    .homework-title {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .homework-meta {
+      font-size: 0.75rem;
+      color: #6B6B6B;
+    }
+
+    .badge-urgent {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    @media (max-width: 1024px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .teacher-layout {
+        grid-template-columns: 1fr;
+      }
+      .teacher-sidebar { 
+        display: none;
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 100;
+        width: 280px;
+      }
+      .teacher-sidebar.mobile-open {
+        display: block;
+      }
+      .teacher-main { 
+        margin-left: 0;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="teacher-layout">
+    <!-- Sidebar -->
+    <aside class="teacher-sidebar">
+      <div class="teacher-sidebar-brand">
+        <img src="../assets/logo.jpg" alt="WI Logo">
+        <h2>WONDERFUL</h2>
+        <p style="color: rgba(255,255,255,0.6); font-size: 0.875rem;">INSTITUT</p>
+        <span class="badge">
+          <i data-lucide="book-open" style="width: 14px; height: 14px;"></i>
+          Professeur
+        </span>
+      </div>
+      <nav>
+        <a href="dashboard.html" class="active">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Tableau de bord</span>
+        </a>
+        <a href="courses.html">
+          <i data-lucide="book-open"></i>
+          <span>Mes cours</span>
+        </a>
+        <a href="assignments.html">
+          <i data-lucide="clipboard-list"></i>
+          <span>Devoirs</span>
+        </a>
+        <a href="grades.html">
+          <i data-lucide="award"></i>
+          <span>Notes</span>
+        </a>
+        <a href="uploads.html">
+          <i data-lucide="upload"></i>
+          <span>Téléversements</span>
+        </a>
+        <a href="profile.html">
+          <i data-lucide="user"></i>
+          <span>Profil</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="teacher-main">
+      <div class="teacher-header">
+        <h1>Espace Professeur</h1>
+        <p style="color: #6B6B6B;">Bienvenue, Jean Baptiste • Mathématiques & Physique-Chimie</p>
+      </div>
+
+      <!-- Welcome Card -->
+      <div class="welcome-card">
+        <h2>👋 Bonjour, Professeur Baptiste!</h2>
+        <p>Vous avez 3 classes aujourd'hui et 5 devoirs à corriger cette semaine.</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <i data-lucide="users"></i>
+          </div>
+          <div class="stat-value">156</div>
+          <div class="stat-label">Étudiants dans mes classes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon gold">
+            <i data-lucide="book-open"></i>
+          </div>
+          <div class="stat-value">5</div>
+          <div class="stat-label">Cours ce mois</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <i data-lucide="check-circle"></i>
+          </div>
+          <div class="stat-value">23</div>
+          <div class="stat-label">Devoirs corrigés</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple">
+            <i data-lucide="clock"></i>
+          </div>
+          <div class="stat-value">5</div>
+          <div class="stat-label">À corriger</div>
+        </div>
+      </div>
+
+      <!-- Content Grid -->
+      <div class="content-grid">
+        <!-- My Classes -->
+        <div class="card">
+          <div class="card-header">
+            <h3>📚 Mes classes</h3>
+            <a href="courses.html" style="color: #C9922A; font-size: 0.875rem; font-weight: 500;">Gérer →</a>
+          </div>
+
+          <div class="class-item">
+            <div class="class-item-header">
+              <span class="class-name">6ème Année Fondamentale A</span>
+              <span class="class-meta">35 étudiants</span>
+            </div>
+            <div class="class-meta">Mathématiques • 5h/semaine</div>
+          </div>
+
+          <div class="class-item">
+            <div class="class-item-header">
+              <span class="class-name">9ème Année Fondamentale A</span>
+              <span class="class-meta">30 étudiants</span>
+            </div>
+            <div class="class-meta">Mathématiques • 4h/semaine</div>
+          </div>
+
+          <div class="class-item">
+            <div class="class-item-header">
+              <span class="class-name">Terminale D</span>
+              <span class="class-meta">25 étudiants</span>
+            </div>
+            <div class="class-meta">Physique-Chimie • 5h/semaine</div>
+          </div>
+        </div>
+
+        <!-- Recent Homework -->
+        <div class="card">
+          <div class="card-header">
+            <h3>📝 Devoirs récents</h3>
+          </div>
+
+          <div class="homework-item">
+            <div class="homework-title">Exercices Équations Chapitre 3</div>
+            <div class="homework-meta">6ème A • Pour le 25 nov.</div>
+            <span class="badge-urgent">12 à corriger</span>
+          </div>
+
+          <div class="homework-item">
+            <div class="homework-title">Projet: Mécanique Newtonienne</div>
+            <div class="homework-meta">Terminale D • Pour le 30 nov.</div>
+          </div>
+
+          <div class="homework-item">
+            <div class="homework-title">Quiz: Fractions et Pourcentages</div>
+            <div class="homework-meta">9ème A • Terminé</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    lucide.createIcons()
+  </script>
+</body>
+</html>
