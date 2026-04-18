@@ -1,0 +1,9 @@
+api/
+database/
+mobile-app/
+src/
+components/
+styles/
+*.log
+.qoder/
+.vscode/
