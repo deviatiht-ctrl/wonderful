@@ -31,16 +31,5 @@
       "src": "/(.*)",
       "dest": "/$1"
     }
-  ],
-  "ignore": [
-    "api/**",
-    "database/**",
-    "mobile-app/**",
-    "src/**",
-    "components/**",
-    "styles/**",
-    "debug.log",
-    ".qoder/**",
-    ".vscode/**"
   ]
 }
